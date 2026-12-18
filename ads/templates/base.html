@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anunțuri</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; max-width: 700px;
+           margin: auto; padding: 16px; line-height: 1.5; }
+    img { max-width: 100%; height: auto; border-radius: 8px; }
+    a { color: #0a66c2; margin-right: 12px; }
+    input, select, textarea { width: 100%; padding: 10px; margin: 4px 0;
+                              font-size: 16px; }
+    button { background: #0a66c2; color: white; border: 0; border-radius: 8px;
+             padding: 12px 20px; font-size: 16px; margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <nav><a href="{% url 'home' %}">Home</a></nav>
+  {% block content %}{% endblock %}
+</body>
+</html>

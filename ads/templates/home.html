@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Anunțuri</h1>
+
+{% if user.is_authenticated %}
+  <p>Hello, {{ user.username }}!
+    <a href="{% url 'add_ad' %}">Add ad</a>
+    <a href="{% url 'my_ads' %}">My ads</a>
+  </p>
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button>Log out</button>
+  </form>
+{% else %}
+  <a href="{% url 'register' %}">Register</a>
+  <a href="{% url 'login' %}">Log in</a>
+{% endif %}
+
+<form method="get" action="{% url 'ad_list' %}">
+  <input name="q" placeholder="Search ads">
+  <button>Search</button>
+</form>
+
+<h2>Categories</h2>
+<p>
+  {% for c in categories %}
+    <a href="{% url 'category' c.slug %}">{{ c.name }}</a>
+  {% endfor %}
+</p>
+
+<h2>New ads</h2>
+{% for ad in ads %}
+  {% include "_ad_card.html" %}
+{% empty %}
+  <p>No ads yet.</p>
+{% endfor %}
+<p><a href="{% url 'ad_list' %}">See all ads →</a></p>
+{% endblock %}

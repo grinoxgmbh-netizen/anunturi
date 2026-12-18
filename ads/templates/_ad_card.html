@@ -1,0 +1,8 @@
+<p>
+  {% with photo=ad.photos.first %}
+    {% if photo %}<img src="{{ photo.image.url }}" width="120" alt="">{% endif %}
+  {% endwith %}
+  <a href="{% url 'ad_detail' ad.pk %}">{{ ad.title }}</a>:
+  {{ ad.price }} {{ ad.currency }}, {{ ad.town }}
+  <small>({{ ad.category }})</small>
+</p>

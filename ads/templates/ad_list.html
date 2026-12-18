@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% if category %}{{ category.name }}{% else %}All ads{% endif %}</h1>
+
+<form method="get">
+  <input name="q" value="{{ q }}" placeholder="Search ads">
+  {% if not category %}
+    <select name="category">
+      <option value="">All categories</option>
+      {% for c in categories %}
+        <option value="{{ c.slug }}" {% if c.slug == cat_param %}selected{% endif %}>{{ c.name }}</option>
+      {% endfor %}
+    </select>
+  {% endif %}
+  <input name="town" value="{{ town }}" placeholder="Town">
+  <input name="price_min" value="{{ price_min }}" placeholder="Price from" inputmode="numeric">
+  <input name="price_max" value="{{ price_max }}" placeholder="Price to" inputmode="numeric">
+  <select name="currency">
+    <option value="">Any currency</option>
+    
+    <option value="MDL" {% if currency == "MDL" %}selected{% endif %}>MDL</option>
+    <option value="EUR" {% if currency == "EUR" %}selected{% endif %}>EUR</option>
+    <option value="USD" {% if currency == "USD" %}selected{% endif %}>USD</option>
+  </select>
+  <select name="sort">
+    <option value="new" {% if sort == "new" %}selected{% endif %}>Newest first</option>
+    <option value="cheap" {% if sort == "cheap" %}selected{% endif %}>Cheapest first</option>
+    <option value="expensive" {% if sort == "expensive" %}selected{% endif %}>Most expensive first</option>
+  </select>
+  <button>Apply</button>
+</form>
+
+<p>{{ page.paginator.count }} ad{{ page.paginator.count|pluralize }} found</p>
+
+{% for ad in page %}
+  {% include "_ad_card.html" %}
+{% empty %}
+  <p>No ads found. Try fewer filters.</p>
+{% endfor %}
+
+{% if page.paginator.num_pages > 1 %}
+  <p>
+    {% if page.has_previous %}
+      <a href="?{{ querystring }}&page={{ page.previous_page_number }}">← Previous</a>
+    {% endif %}
+    Page {{ page.number }} of {{ page.paginator.num_pages }}
+    {% if page.has_next %}
+      <a href="?{{ querystring }}&page={{ page.next_page_number }}">Next →</a>
+    {% endif %}
+  </p>
+{% endif %}
+{% endblock %}

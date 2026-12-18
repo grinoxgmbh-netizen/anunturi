@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>{{ ad.title }}</h1>
+<p><b>{{ ad.price }} {{ ad.currency }}</b>, {{ ad.town }}, {{ ad.category }}</p>
+
+{% for photo in ad.photos.all %}
+  <img src="{{ photo.image.url }}" width="300" alt="{{ ad.title }}">
+{% endfor %}
+
+<p>{{ ad.description|linebreaksbr }}</p>
+
+<details>
+  <summary>Show phone number</summary>
+  <a href="tel:{{ ad.phone }}">{{ ad.phone }}</a>
+</details>
+
+{% if request.GET.reported %}
+  <p>Thank you, we'll check this ad.</p>
+{% elif user.is_authenticated %}
+  <form method="post" action="{% url 'report_ad' ad.pk %}">
+    {% csrf_token %}
+    <button>Report ad</button>
+  </form>
+{% endif %}
+{% endblock %}

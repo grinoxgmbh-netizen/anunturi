@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Delete "{{ ad.title }}"?</h1>
+<form method="post">
+  {% csrf_token %}
+  <button>Yes, delete</button>
+</form>
+<a href="{% url 'my_ads' %}">Cancel</a>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>My ads</h1>
+{% for ad in ads %}
+  <p>
+    <a href="{% url 'ad_detail' ad.pk %}">{{ ad.title }}</a>
+    <a href="{% url 'edit_ad' ad.pk %}">Edit</a>
+    <a href="{% url 'delete_ad' ad.pk %}">Delete</a>
+  </p>
+{% empty %}
+  <p>You have no ads yet.</p>
+{% endfor %}
+{% endblock %}
