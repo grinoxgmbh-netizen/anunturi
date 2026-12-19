@@ -1,26 +1,64 @@
 {% extends "base.html" %}
 {% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm overflow-hidden">
+      {% if ad.photos.all %}
+        <div id="gallery" class="carousel slide">
+          <div class="carousel-inner">
+            {% for photo in ad.photos.all %}
+              <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                <img src="{{ photo.image.url }}" class="d-block w-100" alt="{{ ad.title }}"
+                     style="max-height: 480px; object-fit: contain; background: #111;">
+              </div>
+            {% endfor %}
+          </div>
+          {% if ad.photos.count > 1 %}
+            <button class="carousel-control-prev" type="button" data-bs-target="#gallery" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#gallery" data-bs-slide="next">
+              <span class="carousel-control-next-icon"></span>
+            </button>
+          {% endif %}
+        </div>
+      {% else %}
+        <div class="bg-secondary-subtle text-center text-muted py-5">No photos</div>
+      {% endif %}
+    </div>
 
-<h1>{{ ad.title }}</h1>
-<p><b>{{ ad.price }} {{ ad.currency }}</b>, {{ ad.town }}, {{ ad.category }}</p>
+    <div class="card shadow-sm mt-3">
+      <div class="card-body">
+        <h2 class="h5">Description</h2>
+        <p class="mb-0">{{ ad.description|linebreaksbr }}</p>
+      </div>
+    </div>
+  </div>
 
-{% for photo in ad.photos.all %}
-  <img src="{{ photo.image.url }}" width="300" alt="{{ ad.title }}">
-{% endfor %}
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h4">{{ ad.title }}</h1>
+        <div class="fs-3 fw-bold text-primary mb-2">{{ ad.price }} {{ ad.currency }}</div>
+        <p class="text-muted mb-3">
+          {{ ad.town }} · {{ ad.category }}<br>
+          Posted {{ ad.created|date:"d.m.Y" }} by {{ ad.owner.username }}
+        </p>
 
-<p>{{ ad.description|linebreaksbr }}</p>
+        <button class="btn btn-primary w-100" type="button"
+                data-bs-toggle="collapse" data-bs-target="#phone">Show phone number</button>
+        <div class="collapse mt-2" id="phone">
+          <a class="btn btn-outline-primary w-100" href="tel:{{ ad.phone }}">{{ ad.phone }}</a>
+        </div>
 
-<details>
-  <summary>Show phone number</summary>
-  <a href="tel:{{ ad.phone }}">{{ ad.phone }}</a>
-</details>
-
-{% if request.GET.reported %}
-  <p>Thank you, we'll check this ad.</p>
-{% elif user.is_authenticated %}
-  <form method="post" action="{% url 'report_ad' ad.pk %}">
-    {% csrf_token %}
-    <button>Report ad</button>
-  </form>
-{% endif %}
+        {% if user == ad.owner %}
+          <hr>
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'edit_ad' ad.pk %}">Edit</a>
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'delete_ad' ad.pk %}">Delete</a>
+        {% endif %}
+      </div>
+    </div>
+    <p class="mt-2 small"><a class="text-muted" href="{% url 'report_ad' ad.pk %}">Report this ad</a></p>
+  </div>
+</div>
 {% endblock %}

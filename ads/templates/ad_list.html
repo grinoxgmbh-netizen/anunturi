@@ -2,42 +2,66 @@
 {% block content %}
 
 {% if category.parent %}
-  <p><a href="{% url 'category' category.parent.slug %}">{{ category.parent.name }}</a> ›</p>
+  <nav class="small mb-2">
+    <a href="{% url 'category' category.parent.slug %}">{{ category.parent.name }}</a> ›
+  </nav>
 {% endif %}
-<h1>{% if category %}{{ category.name }}{% else %}All ads{% endif %}</h1>
-{% for sub in subcategories %}
-  <a href="{% url 'category' sub.slug %}">{{ sub.name }}</a>
-{% endfor %}
+<h1 class="h3 mb-3">{% if category %}{{ category.name }}{% else %}All ads{% endif %}</h1>
 
-<form method="get">
-  <input name="q" value="{{ q }}" placeholder="Search ads">
-  {% if not category %}
-    <select name="category">
-      <option value="">All categories</option>
-      {% for c in categories %}
-        <option value="{{ c.slug }}" {% if c.slug == cat_param %}selected{% endif %}>{{ c }}</option>
-      {% endfor %}
-    </select>
-  {% endif %}
-  <input name="town" value="{{ town }}" placeholder="Town">
-  <input name="price_min" value="{{ price_min }}" placeholder="Price from" inputmode="numeric">
-  <input name="price_max" value="{{ price_max }}" placeholder="Price to" inputmode="numeric">
-  <select name="currency">
-    <option value="">Any currency</option>
-    
-    <option value="MDL" {% if currency == "MDL" %}selected{% endif %}>MDL</option>
-    <option value="EUR" {% if currency == "EUR" %}selected{% endif %}>EUR</option>
-    <option value="USD" {% if currency == "USD" %}selected{% endif %}>USD</option>
-  </select>
-  <select name="sort">
-    <option value="new" {% if sort == "new" %}selected{% endif %}>Newest first</option>
-    <option value="cheap" {% if sort == "cheap" %}selected{% endif %}>Cheapest first</option>
-    <option value="expensive" {% if sort == "expensive" %}selected{% endif %}>Most expensive first</option>
-  </select>
-  <button>Apply</button>
+{% if subcategories %}
+  <div class="mb-3 d-flex flex-wrap gap-2">
+    {% for sub in subcategories %}
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'category' sub.slug %}">{{ sub.name }}</a>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<form method="get" class="card card-body shadow-sm mb-3">
+  <div class="row g-2">
+    <div class="col-12 col-md-4">
+      <input class="form-control" name="q" value="{{ q }}" placeholder="Search ads">
+    </div>
+    {% if not category %}
+      <div class="col-12 col-md-4">
+        <select class="form-select" name="category">
+          <option value="">All categories</option>
+          {% for c in categories %}
+            <option value="{{ c.slug }}" {% if c.slug == cat_param %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    {% endif %}
+    <div class="col-12 col-md-4">
+      <input class="form-control" name="town" value="{{ town }}" placeholder="Town">
+    </div>
+    <div class="col-6 col-md-3">
+      <input class="form-control" name="price_min" value="{{ price_min }}" placeholder="Price from" inputmode="numeric">
+    </div>
+    <div class="col-6 col-md-3">
+      <input class="form-control" name="price_max" value="{{ price_max }}" placeholder="Price to" inputmode="numeric">
+    </div>
+    <div class="col-6 col-md-3">
+      <select class="form-select" name="currency">
+        <option value="">Any currency</option>
+        <option value="MDL" {% if currency == "MDL" %}selected{% endif %}>MDL</option>
+        <option value="EUR" {% if currency == "EUR" %}selected{% endif %}>EUR</option>
+        <option value="USD" {% if currency == "USD" %}selected{% endif %}>USD</option>
+      </select>
+    </div>
+    <div class="col-6 col-md-3">
+      <select class="form-select" name="sort">
+        <option value="new" {% if sort == "new" %}selected{% endif %}>Newest first</option>
+        <option value="cheap" {% if sort == "cheap" %}selected{% endif %}>Cheapest first</option>
+        <option value="expensive" {% if sort == "expensive" %}selected{% endif %}>Most expensive first</option>
+      </select>
+    </div>
+    <div class="col-12">
+      <button class="btn btn-primary">Apply filters</button>
+    </div>
+  </div>
 </form>
 
-<p>{{ page.paginator.count }} ad{{ page.paginator.count|pluralize }} found</p>
+<p class="text-muted">{{ page.paginator.count }} ad{{ page.paginator.count|pluralize }} found</p>
 
 <div class="row row-cols-2 row-cols-md-3 g-3">
   {% for ad in page %}
@@ -48,14 +72,15 @@
 </div>
 
 {% if page.paginator.num_pages > 1 %}
-  <p>
+  <nav class="d-flex justify-content-center align-items-center gap-3 mt-4">
     {% if page.has_previous %}
-      <a href="?{{ querystring }}&page={{ page.previous_page_number }}">← Previous</a>
+      <a class="btn btn-outline-primary" href="?{{ querystring }}&page={{ page.previous_page_number }}">← Previous</a>
     {% endif %}
-    Page {{ page.number }} of {{ page.paginator.num_pages }}
+    <span class="text-muted">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
     {% if page.has_next %}
-      <a href="?{{ querystring }}&page={{ page.next_page_number }}">Next →</a>
+      <a class="btn btn-outline-primary" href="?{{ querystring }}&page={{ page.next_page_number }}">Next →</a>
     {% endif %}
-  </p>
+  </nav>
 {% endif %}
+
 {% endblock %}
