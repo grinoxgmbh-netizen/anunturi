@@ -39,11 +39,13 @@
 
 <p>{{ page.paginator.count }} ad{{ page.paginator.count|pluralize }} found</p>
 
-{% for ad in page %}
-  {% include "_ad_card.html" %}
-{% empty %}
-  <p>No ads found. Try fewer filters.</p>
-{% endfor %}
+<div class="row row-cols-2 row-cols-md-3 g-3">
+  {% for ad in page %}
+    {% include "_ad_card.html" %}
+  {% empty %}
+    <p class="text-muted">No ads found. Try fewer filters.</p>
+  {% endfor %}
+</div>
 
 {% if page.paginator.num_pages > 1 %}
   <p>

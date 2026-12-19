@@ -1,41 +1,39 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Anunțuri</h1>
 
-{% if user.is_authenticated %}
-  <p>Hello, {{ user.username }}!
-    <a href="{% url 'add_ad' %}">Add ad</a>
-    <a href="{% url 'my_ads' %}">My ads</a>
-  </p>
-  <form method="post" action="{% url 'logout' %}">
-    {% csrf_token %}
-    <button>Log out</button>
-  </form>
-{% else %}
-  <a href="{% url 'register' %}">Register</a>
-  <a href="{% url 'login' %}">Log in</a>
-{% endif %}
+<div class="p-4 p-md-5 mb-4 bg-white rounded-3 border">
+  <h1 class="fw-bold">Buy and sell in Moldova</h1>
+  <p class="text-muted mb-0">Cars, apartments, phones and much more.</p>
+</div>
 
-<form method="get" action="{% url 'ad_list' %}">
-  <input name="q" placeholder="Search ads">
-  <button>Search</button>
-</form>
+<h2 class="h4 mb-3">Categories</h2>
+<div class="row g-3 mb-5">
+  {% for c in categories %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <a class="h6 d-block mb-2 text-decoration-none"
+             href="{% url 'category' c.slug %}">{{ c.name }}</a>
+          {% for sub in c.children.all %}
+            <a class="small text-muted d-block text-decoration-none"
+               href="{% url 'category' sub.slug %}">{{ sub.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
 
-<h2>Categories</h2>
-{% for c in categories %}
-  <p>
-    <b><a href="{% url 'category' c.slug %}">{{ c.name }}</a></b><br>
-    {% for sub in c.children.all %}
-      <a href="{% url 'category' sub.slug %}">{{ sub.name }}</a>
-    {% endfor %}
-  </p>
-{% endfor %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h4 mb-0">New ads</h2>
+  <a href="{% url 'ad_list' %}">See all →</a>
+</div>
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+  {% for ad in ads %}
+    {% include "_ad_card.html" %}
+  {% empty %}
+    <p class="text-muted">No ads yet.</p>
+  {% endfor %}
+</div>
 
-<h2>New ads</h2>
-{% for ad in ads %}
-  {% include "_ad_card.html" %}
-{% empty %}
-  <p>No ads yet.</p>
-{% endfor %}
-<p><a href="{% url 'ad_list' %}">See all ads →</a></p>
 {% endblock %}

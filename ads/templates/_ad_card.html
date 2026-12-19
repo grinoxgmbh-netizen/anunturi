@@ -1,8 +1,19 @@
-<p>
-  {% with photo=ad.photos.first %}
-    {% if photo %}<img src="{{ photo.image.url }}" width="120" alt="">{% endif %}
-  {% endwith %}
-  <a href="{% url 'ad_detail' ad.pk %}">{{ ad.title }}</a>:
-  {{ ad.price }} {{ ad.currency }}, {{ ad.town }}
-  <small>({{ ad.category }})</small>
-</p>
+<div class="col">
+  <div class="card h-100 shadow-sm">
+    {% with photo=ad.photos.first %}
+      {% if photo %}
+        <img src="{{ photo.image.url }}" class="card-img-top" alt="{{ ad.title }}"
+             style="aspect-ratio: 4/3; object-fit: cover;">
+      {% else %}
+        <div class="bg-secondary-subtle d-flex align-items-center justify-content-center text-muted"
+             style="aspect-ratio: 4/3;">No photo</div>
+      {% endif %}
+    {% endwith %}
+    <div class="card-body">
+      <div class="fw-bold fs-5">{{ ad.price }} {{ ad.currency }}</div>
+      <a class="text-decoration-none text-dark stretched-link"
+         href="{% url 'ad_detail' ad.pk %}">{{ ad.title }}</a>
+      <div class="small text-muted mt-1">{{ ad.town }} · {{ ad.category }}</div>
+    </div>
+  </div>
+</div>
