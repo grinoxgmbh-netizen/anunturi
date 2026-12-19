@@ -1,3 +1,4 @@
+import unicodedata
 import uuid
 from io import BytesIO
 from django.core.files.base import ContentFile
@@ -26,6 +27,10 @@ from django.conf import settings
 
 def default_expiry():
     return timezone.now() + timedelta(days=30)
+def normalize(text):
+    """Lowercase, strip accents: 'Mașină Ţară' -> 'masina tara'."""
+    text = unicodedata.normalize("NFKD", (text or "").casefold())
+    return "".join(c for c in text if not unicodedata.combining(c))
 
 class Ad(models.Model):
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
@@ -39,10 +44,17 @@ class Ad(models.Model):
     phone = models.CharField(max_length=20)
     created = models.DateTimeField(auto_now_add=True)
     expires = models.DateTimeField(default=default_expiry)
+    search_text = models.TextField(editable=False, default="")
+    town_search = models.CharField(max_length=80, editable=False, default="")
 
     @property
     def is_active(self):
         return self.expires > timezone.now()
+
+    def save(self, *args, **kwargs):
+        self.search_text = normalize(f"{self.title} {self.description}")
+        self.town_search = normalize(self.town)
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.title

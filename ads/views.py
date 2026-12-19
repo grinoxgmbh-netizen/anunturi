@@ -2,7 +2,7 @@ from django.http import Http404
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from django.core.paginator import Paginator
-
+from .models import Ad, Category, Photo, Report, default_expiry, normalize
 from django.db.models import Q
 from .models import Category
 from django.shortcuts import get_object_or_404
@@ -35,10 +35,10 @@ def ad_list(request, slug=None):
     elif cat_param:
         ads = ads.filter(Q(category__slug=cat_param) |
                          Q(category__parent__slug=cat_param))
-    if q:
-        ads = ads.filter(Q(title__icontains=q) | Q(description__icontains=q))
+    for word in normalize(q).split():
+        ads = ads.filter(search_text__contains=word)
     if town:
-        ads = ads.filter(town__icontains=town)
+        ads = ads.filter(town_search__contains=normalize(town))
     if currency in ("MDL", "EUR", "USD"):
         ads = ads.filter(currency=currency)
     if price_min.isdigit():
