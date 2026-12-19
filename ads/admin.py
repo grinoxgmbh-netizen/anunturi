@@ -3,7 +3,8 @@ from .models import Category
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ("name", "slug")
+    list_display = ("name", "parent", "slug")
+    list_filter = ("parent",)
     prepopulated_fields = {"slug": ("name",)}
 
 # Register your models here.

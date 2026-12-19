@@ -2,13 +2,19 @@ from django.db import models
 
 class Category(models.Model):
     name = models.CharField(max_length=100)
-    slug = models.SlugField(unique=True)  # short name for web addresses
+    slug = models.SlugField(unique=True)
+    parent = models.ForeignKey(
+        "self", null=True, blank=True,
+        on_delete=models.PROTECT, related_name="children",
+    )
 
     class Meta:
         verbose_name_plural = "categories"
+        ordering = ["name"]
 
     def __str__(self):
-        return self.name
+        return f"{self.parent.name} › {self.name}" if self.parent else self.name
+
 # Create your models here.
 from django.conf import settings
 

@@ -1,6 +1,13 @@
 {% extends "base.html" %}
 {% block content %}
+
+{% if category.parent %}
+  <p><a href="{% url 'category' category.parent.slug %}">{{ category.parent.name }}</a> ›</p>
+{% endif %}
 <h1>{% if category %}{{ category.name }}{% else %}All ads{% endif %}</h1>
+{% for sub in subcategories %}
+  <a href="{% url 'category' sub.slug %}">{{ sub.name }}</a>
+{% endfor %}
 
 <form method="get">
   <input name="q" value="{{ q }}" placeholder="Search ads">
@@ -8,7 +15,7 @@
     <select name="category">
       <option value="">All categories</option>
       {% for c in categories %}
-        <option value="{{ c.slug }}" {% if c.slug == cat_param %}selected{% endif %}>{{ c.name }}</option>
+        <option value="{{ c.slug }}" {% if c.slug == cat_param %}selected{% endif %}>{{ c }}</option>
       {% endfor %}
     </select>
   {% endif %}

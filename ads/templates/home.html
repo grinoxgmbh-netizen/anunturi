@@ -22,11 +22,14 @@
 </form>
 
 <h2>Categories</h2>
-<p>
-  {% for c in categories %}
-    <a href="{% url 'category' c.slug %}">{{ c.name }}</a>
-  {% endfor %}
-</p>
+{% for c in categories %}
+  <p>
+    <b><a href="{% url 'category' c.slug %}">{{ c.name }}</a></b><br>
+    {% for sub in c.children.all %}
+      <a href="{% url 'category' sub.slug %}">{{ sub.name }}</a>
+    {% endfor %}
+  </p>
+{% endfor %}
 
 <h2>New ads</h2>
 {% for ad in ads %}

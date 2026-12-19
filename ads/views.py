@@ -11,7 +11,7 @@ from django.shortcuts import render, redirect
 def home(request):
     return render(request, "home.html", {
         "ads": Ad.objects.order_by("-created")[:8],
-        "categories": Category.objects.all(),
+        "categories": Category.objects.filter(parent=None),
     })
 
 def ad_list(request, slug=None):
@@ -27,9 +27,10 @@ def ad_list(request, slug=None):
 
     ads = Ad.objects.select_related("category").prefetch_related("photos")
     if category:
-        ads = ads.filter(category=category)
+        ads = ads.filter(Q(category=category) | Q(category__parent=category))
     elif cat_param:
-        ads = ads.filter(category__slug=cat_param)
+        ads = ads.filter(Q(category__slug=cat_param) |
+                         Q(category__parent__slug=cat_param))
     if q:
         ads = ads.filter(Q(title__icontains=q) | Q(description__icontains=q))
     if town:
@@ -52,7 +53,8 @@ def ad_list(request, slug=None):
     return render(request, "ad_list.html", {
         "page": page,
         "category": category,
-        "categories": Category.objects.all(),
+        "categories": Category.objects.filter(parent=None),
+        "subcategories": category.children.all() if category else [],
         "q": q, "town": town, "currency": currency,
         "price_min": price_min, "price_max": price_max,
         "sort": sort, "cat_param": cat_param,
