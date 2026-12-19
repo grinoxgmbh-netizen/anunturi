@@ -14,7 +14,7 @@
             <div class="d-flex flex-wrap gap-3 mb-3">
               {% for photo in ad.photos.all %}
                 <label class="text-center small">
-                  <img src="{{ photo.image.url }}" width="100" class="rounded d-block mb-1" alt="">
+                  <img src="{{ photo.small_url }}" width="100" class="rounded d-block mb-1" alt="">
                   <input type="checkbox" name="remove_photos" value="{{ photo.pk }}"> Remove
                 </label>
               {% endfor %}

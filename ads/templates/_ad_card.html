@@ -2,8 +2,8 @@
   <div class="card h-100 shadow-sm">
     {% with photo=ad.photos.first %}
       {% if photo %}
-        <img src="{{ photo.image.url }}" class="card-img-top" alt="{{ ad.title }}"
-             style="aspect-ratio: 4/3; object-fit: cover;">
+        <img src="{{ photo.small_url }}" class="card-img-top" alt="{{ ad.title }}"
+             loading="lazy" style="aspect-ratio: 4/3; object-fit: cover;">
       {% else %}
         <div class="bg-secondary-subtle d-flex align-items-center justify-content-center text-muted"
              style="aspect-ratio: 4/3;">No photo</div>

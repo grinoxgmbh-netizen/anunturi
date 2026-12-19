@@ -1,3 +1,7 @@
+import uuid
+from io import BytesIO
+from django.core.files.base import ContentFile
+from PIL import Image, ImageOps
 from datetime import timedelta
 from django.utils import timezone
 from django.db import models
@@ -46,6 +50,32 @@ class Ad(models.Model):
 class Photo(models.Model):
     ad = models.ForeignKey(Ad, on_delete=models.CASCADE, related_name="photos")
     image = models.ImageField(upload_to="ads/")
+    thumb = models.ImageField(upload_to="ads/thumbs/", blank=True)
+
+    def save(self, *args, **kwargs):
+        if self._state.adding and self.image:
+            img = Image.open(self.image)
+            img = ImageOps.exif_transpose(img).convert("RGB")
+            self.image = self._resized(img, 1600)
+            self.thumb = self._resized(img, 400)
+        super().save(*args, **kwargs)
+
+    @staticmethod
+    def _resized(img, size):
+        copy = img.copy()
+        copy.thumbnail((size, size))
+        buffer = BytesIO()
+        copy.save(buffer, "JPEG", quality=82, optimize=True)
+        return ContentFile(buffer.getvalue(), name=f"{uuid.uuid4().hex}.jpg")
+
+    def delete(self, *args, **kwargs):
+        self.image.delete(save=False)
+        self.thumb.delete(save=False)
+        super().delete(*args, **kwargs)
+
+    @property
+    def small_url(self):
+        return (self.thumb or self.image).url
 
 class Report(models.Model):
     ad = models.ForeignKey(Ad, on_delete=models.CASCADE)

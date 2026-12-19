@@ -114,8 +114,8 @@ def edit_ad(request, pk):
         else:
             form.save()
             for photo in to_remove:
-                photo.image.delete(save=False)
                 photo.delete()
+                
             for image in photos:
                 Photo.objects.create(ad=ad, image=image)
             return redirect("my_ads")
@@ -126,7 +126,7 @@ def delete_ad(request, pk):
     ad = get_object_or_404(Ad, pk=pk, owner=request.user)
     if request.method == "POST":
         for photo in ad.photos.all():
-            photo.image.delete(save=False)
+            photo.delete()
         ad.delete()
         return redirect("my_ads")
     return render(request, "delete_ad.html", {"ad": ad})
