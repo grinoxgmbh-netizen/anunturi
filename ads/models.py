@@ -1,3 +1,5 @@
+from datetime import timedelta
+from django.utils import timezone
 from django.db import models
 
 class Category(models.Model):
@@ -18,6 +20,9 @@ class Category(models.Model):
 # Create your models here.
 from django.conf import settings
 
+def default_expiry():
+    return timezone.now() + timedelta(days=30)
+
 class Ad(models.Model):
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     category = models.ForeignKey(Category, on_delete=models.PROTECT)
@@ -29,6 +34,11 @@ class Ad(models.Model):
     town = models.CharField(max_length=80)
     phone = models.CharField(max_length=20)
     created = models.DateTimeField(auto_now_add=True)
+    expires = models.DateTimeField(default=default_expiry)
+
+    @property
+    def is_active(self):
+        return self.expires > timezone.now()
 
     def __str__(self):
         return self.title

@@ -21,6 +21,7 @@ from django.urls import path, include
 from ads import views
 
 urlpatterns = [
+    path("ad/<int:pk>/renew/", views.renew_ad, name="renew_ad"),
     path("ads/", views.ad_list, name="ad_list"),
     path("category/<slug:slug>/", views.ad_list, name="category"),
     path("ad/<int:pk>/report/", views.report_ad, name="report_ad"),

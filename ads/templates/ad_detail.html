@@ -1,5 +1,11 @@
 {% extends "base.html" %}
 {% block content %}
+{% if not ad.is_active %}
+  <div class="alert alert-warning">
+    This ad has expired and is visible only to you. Renew it from <a href="{% url 'my_ads' %}">My ads</a>.
+  </div>
+{% endif %}
+
 <div class="row g-4">
   <div class="col-lg-8">
     <div class="card shadow-sm overflow-hidden">

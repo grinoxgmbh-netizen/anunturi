@@ -1,3 +1,6 @@
+from django.http import Http404
+from django.utils import timezone
+from django.views.decorators.http import require_POST
 from django.core.paginator import Paginator
 
 from django.db.models import Q
@@ -10,7 +13,7 @@ from django.shortcuts import render, redirect
 
 def home(request):
     return render(request, "home.html", {
-        "ads": Ad.objects.order_by("-created")[:8],
+        "ads": Ad.objects.filter(expires__gt=timezone.now()).order_by("-created")[:8],
         "categories": Category.objects.filter(parent=None),
     })
 
@@ -25,7 +28,8 @@ def ad_list(request, slug=None):
 
     category = get_object_or_404(Category, slug=slug) if slug else None
 
-    ads = Ad.objects.select_related("category").prefetch_related("photos")
+    ads = (Ad.objects.filter(expires__gt=timezone.now())
+           .select_related("category").prefetch_related("photos"))
     if category:
         ads = ads.filter(Q(category=category) | Q(category__parent=category))
     elif cat_param:
@@ -63,6 +67,8 @@ def ad_list(request, slug=None):
 
 def ad_detail(request, pk):
     ad = get_object_or_404(Ad, pk=pk)
+    if not ad.is_active and request.user != ad.owner:
+        raise Http404
     return render(request, "ad_detail.html", {"ad": ad})
 
 def register(request):
@@ -99,20 +105,28 @@ def edit_ad(request, pk):
     ad = get_object_or_404(Ad, pk=pk, owner=request.user)
     form = AdForm(request.POST or None, request.FILES or None, instance=ad)
     if form.is_valid():
+        remove_ids = [i for i in request.POST.getlist("remove_photos") if i.isdigit()]
+        to_remove = ad.photos.filter(pk__in=remove_ids)
         photos = form.cleaned_data["photos"]
-        if ad.photos.count() + len(photos) > 8:
-            form.add_error("photos", "Maximum 8 photos.")
+        remaining = ad.photos.count() - to_remove.count()
+        if remaining + len(photos) > 8:
+            form.add_error("photos", "Maximum 8 photos in total.")
         else:
             form.save()
+            for photo in to_remove:
+                photo.image.delete(save=False)
+                photo.delete()
             for image in photos:
                 Photo.objects.create(ad=ad, image=image)
             return redirect("my_ads")
-    return render(request, "add_ad.html", {"form": form})
+    return render(request, "add_ad.html", {"form": form, "ad": ad})
 
 @login_required
 def delete_ad(request, pk):
     ad = get_object_or_404(Ad, pk=pk, owner=request.user)
     if request.method == "POST":
+        for photo in ad.photos.all():
+            photo.image.delete(save=False)
         ad.delete()
         return redirect("my_ads")
     return render(request, "delete_ad.html", {"ad": ad})
@@ -126,3 +140,11 @@ def report_ad(request, pk):
     ad = get_object_or_404(Ad, pk=pk)
     Report.objects.get_or_create(ad=ad, user=request.user)
     return redirect(f"/ad/{ad.pk}/?reported=1")
+
+@login_required
+@require_POST
+def renew_ad(request, pk):
+    ad = get_object_or_404(Ad, pk=pk, owner=request.user)
+    ad.expires = default_expiry()
+    ad.save(update_fields=["expires"])
+    return redirect("my_ads")
