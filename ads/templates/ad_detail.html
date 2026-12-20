@@ -48,7 +48,8 @@
         <div class="fs-3 fw-bold text-primary mb-2">{{ ad.price }} {{ ad.currency }}</div>
         <p class="text-muted mb-3">
           {{ ad.town }} · {{ ad.category }}<br>
-          Posted {{ ad.created|date:"d.m.Y" }} by {{ ad.owner.username }}
+          Posted {{ ad.created|date:"d.m.Y" }} by
+          <a href="{% url 'seller' ad.owner.username %}">{{ ad.owner.username }}</a>
         </p>
 
         <button class="btn btn-primary w-100" type="button"

@@ -7,7 +7,7 @@ from django.db.models import Q
 from .models import Category
 from django.shortcuts import get_object_or_404
 from .models import Ad
-from django.contrib.auth import login
+from django.contrib.auth import get_user_model, login
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import render, redirect
 
@@ -148,3 +148,11 @@ def renew_ad(request, pk):
     ad.expires = default_expiry()
     ad.save(update_fields=["expires"])
     return redirect("my_ads")
+
+def seller(request, username):
+    owner = get_object_or_404(get_user_model(), username=username, is_active=True)
+    ads = (Ad.objects.filter(owner=owner, expires__gt=timezone.now())
+           .select_related("category").prefetch_related("photos")
+           .order_by("-created"))
+    page = Paginator(ads, 12).get_page(request.GET.get("page"))
+    return render(request, "seller.html", {"seller": owner, "page": page})

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ seller.username }}{% endblock %}
+{% block content %}
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h1 class="h4 mb-1">{{ seller.username }}</h1>
+    <p class="text-muted mb-0">
+      Member since {{ seller.date_joined|date:"F Y" }} ·
+      {{ page.paginator.count }} active ad{{ page.paginator.count|pluralize }}
+    </p>
+  </div>
+</div>
+
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+  {% for ad in page %}
+    {% include "_ad_card.html" %}
+  {% empty %}
+    <p class="text-muted">This seller has no active ads.</p>
+  {% endfor %}
+</div>
+
+{% if page.paginator.num_pages > 1 %}
+  <nav class="d-flex justify-content-center align-items-center gap-3 mt-4">
+    {% if page.has_previous %}
+      <a class="btn btn-outline-primary" href="?page={{ page.previous_page_number }}">← Previous</a>
+    {% endif %}
+    <span class="text-muted">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}
+      <a class="btn btn-outline-primary" href="?page={{ page.next_page_number }}">Next →</a>
+    {% endif %}
+  </nav>
+{% endif %}
+
+{% endblock %}
