@@ -1,5 +1,6 @@
 import unicodedata
 import uuid
+from django.utils.translation import get_language
 from io import BytesIO
 from django.core.files.base import ContentFile
 from PIL import Image, ImageOps
@@ -8,7 +9,11 @@ from django.utils import timezone
 from django.db import models
 
 class Category(models.Model):
-    name = models.CharField(max_length=100)
+    name = models.CharField(max_length=100, verbose_name="Name (Romanian)")
+    name_ru = models.CharField(max_length=100, blank=True, default="",
+                               verbose_name="Name (Russian)")
+    name_en = models.CharField(max_length=100, blank=True, default="",
+                               verbose_name="Name (English)")
     slug = models.SlugField(unique=True)
     parent = models.ForeignKey(
         "self", null=True, blank=True,
@@ -19,8 +24,14 @@ class Category(models.Model):
         verbose_name_plural = "categories"
         ordering = ["name"]
 
+    @property
+    def label(self):
+        lang = (get_language() or "ro")[:2]
+        return {"ru": self.name_ru, "en": self.name_en}.get(lang) or self.name
+
     def __str__(self):
-        return f"{self.parent.name} › {self.name}" if self.parent else self.name
+        return f"{self.parent.label} › {self.label}" if self.parent else self.label
+
 
 # Create your models here.
 from django.conf import settings
@@ -90,6 +101,28 @@ class Photo(models.Model):
         return (self.thumb or self.image).url
 
 class Report(models.Model):
-    ad = models.ForeignKey(Ad, on_delete=models.CASCADE)
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    ad = models.ForeignKey(Ad, on_delete=models.CASCADE, related_name="reports")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
+                             null=True, blank=True)
+    reason = models.CharField(max_length=20, default="other", choices=[
+        ("scam", "Scam"),
+        ("forbidden", "Forbidden item"),
+        ("wrong", "Wrong category"),
+        ("other", "Other"),
+    ])
+    details = models.CharField(max_length=300, blank=True)
     created = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.ad} ({self.reason})"
+
+class Favorite(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                             related_name="favorites")
+    ad = models.ForeignKey(Ad, on_delete=models.CASCADE, related_name="favorites")
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "ad"], name="unique_favorite"),
+        ]

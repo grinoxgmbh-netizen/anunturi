@@ -1,8 +1,11 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block content %}
+
 {% if not ad.is_active %}
   <div class="alert alert-warning">
-    This ad has expired and is visible only to you. Renew it from <a href="{% url 'my_ads' %}">My ads</a>.
+    {% trans "This ad has expired and is visible only to you." %}
+    <a href="{% url 'my_ads' %}">{% trans "Renew it in My ads" %}</a>
   </div>
 {% endif %}
 
@@ -29,13 +32,13 @@
           {% endif %}
         </div>
       {% else %}
-        <div class="bg-secondary-subtle text-center text-muted py-5">No photos</div>
+        <div class="bg-secondary-subtle text-center text-muted py-5">{% trans "No photos" %}</div>
       {% endif %}
     </div>
 
     <div class="card shadow-sm mt-3">
       <div class="card-body">
-        <h2 class="h5">Description</h2>
+        <h2 class="h5">{% trans "Description" %}</h2>
         <p class="mb-0">{{ ad.description|linebreaksbr }}</p>
       </div>
     </div>
@@ -48,24 +51,35 @@
         <div class="fs-3 fw-bold text-primary mb-2">{{ ad.price }} {{ ad.currency }}</div>
         <p class="text-muted mb-3">
           {{ ad.town }} · {{ ad.category }}<br>
-          Posted {{ ad.created|date:"d.m.Y" }} by
-          <a href="{% url 'seller' ad.owner.username %}">{{ ad.owner.username }}</a>
+          {% trans "Posted" %} {{ ad.created|date:"d.m.Y" }} ·
+          {% trans "Seller" %}: <a href="{% url 'seller' ad.owner.username %}">{{ ad.owner.username }}</a>
         </p>
 
         <button class="btn btn-primary w-100" type="button"
-                data-bs-toggle="collapse" data-bs-target="#phone">Show phone number</button>
+                data-bs-toggle="collapse" data-bs-target="#phone">{% trans "Show phone number" %}</button>
         <div class="collapse mt-2" id="phone">
           <a class="btn btn-outline-primary w-100" href="tel:{{ ad.phone }}">{{ ad.phone }}</a>
         </div>
 
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'toggle_favorite' ad.pk %}" class="mt-2">
+            {% csrf_token %}
+            <button class="btn btn-outline-danger w-100">
+              {% if is_favorite %}{% trans "♥ Saved (click to remove)" %}{% else %}{% trans "♡ Save ad" %}{% endif %}
+            </button>
+          </form>
+        {% else %}
+          <a class="btn btn-outline-danger w-100 mt-2" href="{% url 'login' %}?next={{ request.path }}">{% trans "♡ Log in to save" %}</a>
+        {% endif %}
+
         {% if user == ad.owner %}
           <hr>
-          <a class="btn btn-sm btn-outline-secondary" href="{% url 'edit_ad' ad.pk %}">Edit</a>
-          <a class="btn btn-sm btn-outline-danger" href="{% url 'delete_ad' ad.pk %}">Delete</a>
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'edit_ad' ad.pk %}">{% trans "Edit" %}</a>
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'delete_ad' ad.pk %}">{% trans "Delete" %}</a>
         {% endif %}
       </div>
     </div>
-    <p class="mt-2 small"><a class="text-muted" href="{% url 'report_ad' ad.pk %}">Report this ad</a></p>
+    <p class="mt-2 small"><a class="text-muted" href="{% url 'report_ad' ad.pk %}">{% trans "Report this ad" %}</a></p>
   </div>
 </div>
 {% endblock %}

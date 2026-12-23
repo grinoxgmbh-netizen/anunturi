@@ -2,11 +2,9 @@ from django.http import Http404
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from django.core.paginator import Paginator
-from .models import Ad, Category, Photo, Report, default_expiry, normalize
+from .models import Ad, Category, Photo, Report, Favorite, default_expiry, normalize
 from django.db.models import Q
-from .models import Category
 from django.shortcuts import get_object_or_404
-from .models import Ad
 from django.contrib.auth import get_user_model, login
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import render, redirect
@@ -69,7 +67,9 @@ def ad_detail(request, pk):
     ad = get_object_or_404(Ad, pk=pk)
     if not ad.is_active and request.user != ad.owner:
         raise Http404
-    return render(request, "ad_detail.html", {"ad": ad})
+    is_favorite = (request.user.is_authenticated and
+                   Favorite.objects.filter(user=request.user, ad=ad).exists())
+    return render(request, "ad_detail.html", {"ad": ad, "is_favorite": is_favorite})
 
 def register(request):
     form = UserCreationForm(request.POST or None)
@@ -81,7 +81,6 @@ def register(request):
 # Create your views here.
 from django.contrib.auth.decorators import login_required
 from .forms import AdForm
-from .models import Photo
 
 @login_required
 def add_ad(request):
@@ -132,14 +131,23 @@ def delete_ad(request, pk):
     return render(request, "delete_ad.html", {"ad": ad})
 
 from django.views.decorators.http import require_POST
-from .models import Report
 
-@require_POST
 @login_required
 def report_ad(request, pk):
     ad = get_object_or_404(Ad, pk=pk)
-    Report.objects.get_or_create(ad=ad, user=request.user)
-    return redirect(f"/ad/{ad.pk}/?reported=1")
+    if request.method == "POST":
+        reason = request.POST.get("reason", "other")
+        valid = [r[0] for r in Report._meta.get_field("reason").choices]
+        if reason not in valid:
+            reason = "other"
+        Report.objects.create(
+            ad=ad,
+            user=request.user if request.user.is_authenticated else None,
+            reason=reason,
+            details=request.POST.get("details", "")[:300],
+        )
+        return render(request, "report_done.html")
+    return render(request, "report_ad.html", {"ad": ad})
 
 @login_required
 @require_POST
@@ -156,3 +164,21 @@ def seller(request, username):
            .order_by("-created"))
     page = Paginator(ads, 12).get_page(request.GET.get("page"))
     return render(request, "seller.html", {"seller": owner, "page": page})
+
+@login_required
+@require_POST
+def toggle_favorite(request, pk):
+    ad = get_object_or_404(Ad, pk=pk)
+    fav, created = Favorite.objects.get_or_create(user=request.user, ad=ad)
+    if not created:
+        fav.delete()
+    if request.POST.get("next") == "saved":
+        return redirect("saved")
+    return redirect("ad_detail", pk=pk)
+
+@login_required
+def saved_ads(request):
+    ads = (Ad.objects.filter(favorites__user=request.user, expires__gt=timezone.now())
+           .select_related("category").prefetch_related("photos")
+           .order_by("-favorites__created"))
+    return render(request, "saved.html", {"ads": ads})

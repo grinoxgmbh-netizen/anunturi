@@ -1,27 +1,28 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block content %}
 <div class="row justify-content-center">
   <div class="col-lg-7">
     <div class="card shadow-sm">
       <div class="card-body">
-        <h1 class="h4 mb-3">Your ad</h1>
+        <h1 class="h4 mb-3">{% trans "Your ad" %}</h1>
         <form method="post" enctype="multipart/form-data">
           {% csrf_token %}
           {{ form.as_p }}
-          
+
           {% if ad and ad.photos.all %}
-            <p class="mb-1">Current photos (tick to remove):</p>
+            <p class="mb-1">{% trans "Current photos (tick to remove):" %}</p>
             <div class="d-flex flex-wrap gap-3 mb-3">
               {% for photo in ad.photos.all %}
                 <label class="text-center small">
                   <img src="{{ photo.small_url }}" width="100" class="rounded d-block mb-1" alt="">
-                  <input type="checkbox" name="remove_photos" value="{{ photo.pk }}"> Remove
+                  <input type="checkbox" name="remove_photos" value="{{ photo.pk }}"> {% trans "Remove" %}
                 </label>
               {% endfor %}
             </div>
           {% endif %}
 
-          <button class="btn btn-primary">Publish</button>
+          <button class="btn btn-primary">{% trans "Publish" %}</button>
         </form>
       </div>
     </div>

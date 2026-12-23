@@ -1,14 +1,15 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block content %}
 <div class="row justify-content-center">
   <div class="col-md-6 col-lg-5">
     <div class="card shadow-sm">
       <div class="card-body">
-        <h1 class="h4 mb-3">Register</h1>
+        <h1 class="h4 mb-3">{% trans "Register" %}</h1>
         <form method="post">
           {% csrf_token %}
           {{ form.as_p }}
-          <button class="btn btn-primary">Create account</button>
+          <button class="btn btn-primary">{% trans "Create account" %}</button>
         </form>
       </div>
     </div>

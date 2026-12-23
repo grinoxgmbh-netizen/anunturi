@@ -1,22 +1,23 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block content %}
 
 <div class="p-4 p-md-5 mb-4 bg-white rounded-3 border">
-  <h1 class="fw-bold">Buy and sell in Moldova</h1>
-  <p class="text-muted mb-0">Cars, apartments, phones and much more.</p>
+  <h1 class="fw-bold">{% trans "Buy and sell in Moldova" %}</h1>
+  <p class="text-muted mb-0">{% trans "Cars, apartments, phones and much more." %}</p>
 </div>
 
-<h2 class="h4 mb-3">Categories</h2>
+<h2 class="h4 mb-3">{% trans "Categories" %}</h2>
 <div class="row g-3 mb-5">
   {% for c in categories %}
     <div class="col-6 col-md-4 col-lg-3">
       <div class="card h-100 shadow-sm">
         <div class="card-body">
           <a class="h6 d-block mb-2 text-decoration-none"
-             href="{% url 'category' c.slug %}">{{ c.name }}</a>
+             href="{% url 'category' c.slug %}">{{ c.label }}</a>
           {% for sub in c.children.all %}
             <a class="small text-muted d-block text-decoration-none"
-               href="{% url 'category' sub.slug %}">{{ sub.name }}</a>
+               href="{% url 'category' sub.slug %}">{{ sub.label }}</a>
           {% endfor %}
         </div>
       </div>
@@ -25,14 +26,14 @@
 </div>
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <h2 class="h4 mb-0">New ads</h2>
-  <a href="{% url 'ad_list' %}">See all →</a>
+  <h2 class="h4 mb-0">{% trans "New ads" %}</h2>
+  <a href="{% url 'ad_list' %}">{% trans "See all →" %}</a>
 </div>
 <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
   {% for ad in ads %}
     {% include "_ad_card.html" %}
   {% empty %}
-    <p class="text-muted">No ads yet.</p>
+    <p class="text-muted">{% trans "No ads yet." %}</p>
   {% endfor %}
 </div>
 

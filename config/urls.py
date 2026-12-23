@@ -15,25 +15,34 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.conf import settings
+from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import include, path
+
 from ads import views
 
 urlpatterns = [
-    path("seller/<str:username>/", views.seller, name="seller"),
-    path("ad/<int:pk>/renew/", views.renew_ad, name="renew_ad"),
-    path("ads/", views.ad_list, name="ad_list"),
-    path("category/<slug:slug>/", views.ad_list, name="category"),
-    path("ad/<int:pk>/report/", views.report_ad, name="report_ad"),
-    path("my/", views.my_ads, name="my_ads"),
-    path("ad/<int:pk>/edit/", views.edit_ad, name="edit_ad"),
-    path("ad/<int:pk>/delete/", views.delete_ad, name="delete_ad"),
-    path("ad/<int:pk>/", views.ad_detail, name="ad_detail"),
-    path("add/", views.add_ad, name="add_ad"),
     path("admin/", admin.site.urls),
+    path("i18n/", include("django.conf.urls.i18n")),
+]
+
+urlpatterns += i18n_patterns(
     path("", views.home, name="home"),
     path("register/", views.register, name="register"),
     path("accounts/", include("django.contrib.auth.urls")),
-]
+    path("add/", views.add_ad, name="add_ad"),
+    path("ads/", views.ad_list, name="ad_list"),
+    path("category/<slug:slug>/", views.ad_list, name="category"),
+    path("ad/<int:pk>/", views.ad_detail, name="ad_detail"),
+    path("ad/<int:pk>/edit/", views.edit_ad, name="edit_ad"),
+    path("ad/<int:pk>/delete/", views.delete_ad, name="delete_ad"),
+    path("ad/<int:pk>/renew/", views.renew_ad, name="renew_ad"),
+    path("ad/<int:pk>/report/", views.report_ad, name="report_ad"),
+    path("ad/<int:pk>/favorite/", views.toggle_favorite, name="toggle_favorite"),
+    path("my/", views.my_ads, name="my_ads"),
+    path("saved/", views.saved_ads, name="saved"),
+    path("seller/<str:username>/", views.seller, name="seller"),
+)
+
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

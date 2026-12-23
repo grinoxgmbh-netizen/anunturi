@@ -1,0 +1,56 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
+
+msgid "Search ads"
+msgstr "Caută anunțuri"
+
+msgid "Search"
+msgstr "Caută"
+
+msgid "Language"
+msgstr "Limbă"
+
+msgid "Saved"
+msgstr "Salvate"
+
+msgid "My ads"
+msgstr "Anunțurile mele"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Log out (%(name)s)"
+msgstr "Ieșire (%(name)s)"
+
+msgid "Log in"
+msgstr "Autentificare"
+
+msgid "Register"
+msgstr "Înregistrare"
+
+msgid "+ Add ad"
+msgstr "+ Adaugă anunț"
+
+msgid "Buy and sell in Moldova"
+msgstr "Cumpără și vinde în Moldova"
+
+msgid "Cars, apartments, phones and much more."
+msgstr "Mașini, apartamente, telefoane și multe altele."
+
+msgid "Categories"
+msgstr "Categorii"
+
+msgid "New ads"
+msgstr "Anunțuri noi"
+
+msgid "See all →"
+msgstr "Vezi toate →"
+
+msgid "No ads yet."
+msgstr "Încă nu sunt anunțuri."
+
+msgid "No photo"
+msgstr "Fără foto"

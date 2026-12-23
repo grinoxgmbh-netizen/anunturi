@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h4">{% trans "Report this ad" %}</h1>
+        <p class="fw-bold">{{ ad.title }}</p>
+        <form method="post">
+          {% csrf_token %}
+          <select class="form-select mb-2" name="reason">
+            <option value="scam">{% trans "Scam" %}</option>
+            <option value="forbidden">{% trans "Forbidden item" %}</option>
+            <option value="wrong">{% trans "Wrong category" %}</option>
+            <option value="other">{% trans "Other" %}</option>
+          </select>
+          <input class="form-control mb-3" name="details" maxlength="300" placeholder="{% trans 'Details (optional)' %}">
+          <button class="btn btn-primary">{% trans "Send report" %}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
