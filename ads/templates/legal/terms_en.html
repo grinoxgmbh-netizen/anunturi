@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Terms of Use{% endblock %}
+{% block content %}
+<article class="card shadow-sm"><div class="card-body">
+<h1 class="h3">Terms of Use</h1>
+<p class="text-muted">DRAFT, to be reviewed by a lawyer. Last updated: 23 December 2026.</p>
+
+<h2 class="h5 mt-4">1. The service</h2>
+<p>{{ site.name }}, run by {{ site.operator }}, is a place where people post and browse classified ads. We only provide the space. We are not a party to any sale or agreement between users, and we do not check items, prices or people.</p>
+
+<h2 class="h5 mt-4">2. Your account</h2>
+<ul>
+  <li>You must be 18 or older and give true information.</li>
+  <li>Keep your password secret. You are responsible for what happens under your account.</li>
+</ul>
+
+<h2 class="h5 mt-4">3. Rules for ads</h2>
+<ul>
+  <li>Post only items or services you are allowed to sell, in the right category, with a truthful description and your own photos.</li>
+  <li>Do not post the same ad many times.</li>
+  <li>Do not post anything illegal or dangerous, including: weapons and explosives, drugs, stolen or counterfeit goods, fake documents, scams, sexual content or services, or other people's personal data.</li>
+  <li>Do not use the site to harass, mislead or harm others.</li>
+</ul>
+
+<h2 class="h5 mt-4">4. Your content</h2>
+<p>You keep ownership of your ads and photos. By posting them you allow us to display them on the site for as long as the ad is online. You promise you have the right to post them.</p>
+
+<h2 class="h5 mt-4">5. Moderation</h2>
+<p>Anyone can report an ad. We may remove ads or suspend accounts that break these rules, with or without warning. Ads stay online for 30 days and can be renewed.</p>
+
+<h2 class="h5 mt-4">6. Staying safe</h2>
+<p>Meet in a public place, check the item before paying, and never send money to someone you do not know or share bank card codes.</p>
+
+<h2 class="h5 mt-4">7. Our responsibility</h2>
+<p>The site is provided as it is. To the extent allowed by law, we are not responsible for disputes between users, for the quality or legality of items, or for losses from deals made through the site.</p>
+
+<h2 class="h5 mt-4">8. Changes and law</h2>
+<p>We may update these terms and will change the date above. These terms are governed by the law of the Republic of Moldova.</p>
+
+<h2 class="h5 mt-4">9. Contact</h2>
+<p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+</div></article>
+{% endblock %}

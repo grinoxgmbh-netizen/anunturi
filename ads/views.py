@@ -1,3 +1,4 @@
+from django.utils.translation import get_language
 from django.http import Http404
 from django.utils import timezone
 from django.views.decorators.http import require_POST
@@ -182,3 +183,7 @@ def saved_ads(request):
            .select_related("category").prefetch_related("photos")
            .order_by("-favorites__created"))
     return render(request, "saved.html", {"ads": ads})
+
+def legal_page(request, page):
+    lang = (get_language() or "ro")[:2]
+    return render(request, [f"legal/{page}_{lang}.html", f"legal/{page}_en.html"])

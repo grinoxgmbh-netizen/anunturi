@@ -28,6 +28,9 @@ urlpatterns = [
 ]
 
 urlpatterns += i18n_patterns(
+    path("privacy/", views.legal_page, {"page": "privacy"}, name="privacy"),
+    path("terms/", views.legal_page, {"page": "terms"}, name="terms"),
+    path("contact/", views.legal_page, {"page": "contact"}, name="contact"),
     path("", views.home, name="home"),
     path("register/", views.register, name="register"),
     path("accounts/", include("django.contrib.auth.urls")),

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy{% endblock %}
+{% block content %}
+<article class="card shadow-sm"><div class="card-body">
+<h1 class="h3">Privacy Policy</h1>
+<p class="text-muted">DRAFT, to be reviewed by a lawyer. Last updated: 23 December 2026.</p>
+
+<h2 class="h5 mt-4">1. Who we are</h2>
+<p>{{ site.name }} is run by {{ site.operator }}, {{ site.address }} ("we"). We decide how your personal data is used. Contact: <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+
+<h2 class="h5 mt-4">2. What data we collect</h2>
+<ul>
+  <li><b>Account:</b> your username and password. Your password is stored in a scrambled form that we cannot read.</li>
+  <li><b>Your ads:</b> title, description, price, town, category, phone number and photos.</li>
+  <li><b>Your activity:</b> ads you save, and reports you send.</li>
+  <li><b>Technical data:</b> your IP address and browser details in server logs, which we use for security and fixing errors.</li>
+  <li><b>Cookies:</b> only the ones needed to run the site: a login session cookie, a security cookie for forms, and your chosen language. We do not use advertising or tracking cookies.</li>
+</ul>
+<p>Photos are re-saved when you upload them, which removes hidden location data (GPS) from new uploads. Please do not upload photos showing people, documents or screens with personal information.</p>
+
+<h2 class="h5 mt-4">3. Why we use it</h2>
+<ul>
+  <li>to run your account and publish your ads (to provide the service);</li>
+  <li>to prevent spam, fraud and abuse, and to handle reports (our legitimate interest in keeping the site safe);</li>
+  <li>to meet legal obligations.</li>
+</ul>
+
+<h2 class="h5 mt-4">4. Who can see it</h2>
+<ul>
+  <li><b>Everyone:</b> your ads, photos, town, and your username on your seller page. Your phone number is shown to visitors who click "Show phone number". Anything you write in an ad is public.</li>
+  <li><b>Our hosting provider</b> stores the site's data on our behalf: [HOSTING PROVIDER AND SERVER REGION].</li>
+  <li><b>Page styling:</b> the site loads a design library from a public content network (jsDelivr), so that network receives your IP address when you open a page.</li>
+  <li>We do not sell your data and we do not show advertising.</li>
+</ul>
+
+<h2 class="h5 mt-4">5. Transfers abroad</h2>
+<p>Our hosting servers may be outside Moldova. When data is sent abroad we rely on the safeguards required by Moldovan law.</p>
+
+<h2 class="h5 mt-4">6. How long we keep it</h2>
+<ul>
+  <li>Ads stay until you delete them or your account. Expired ads are hidden from other visitors.</li>
+  <li>When you delete an ad, its photos are deleted too.</li>
+  <li>Reports are kept for as long as needed to handle abuse.</li>
+  <li>Server logs: [LOG RETENTION PERIOD].</li>
+</ul>
+
+<h2 class="h5 mt-4">7. Your rights</h2>
+<p>You can ask us to give you a copy of your data, correct it, delete it, limit its use, or stop using it for certain purposes, and you can ask for it in a portable format. Write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>. We answer within 30 days. You can also complain to the National Center for Personal Data Protection of the Republic of Moldova.</p>
+
+<h2 class="h5 mt-4">8. Security</h2>
+<p>We use encrypted connections (HTTPS), store passwords in scrambled form, and limit who can access the data. No system is completely secure.</p>
+
+<h2 class="h5 mt-4">9. Age</h2>
+<p>The site is for people aged 18 and over.</p>
+
+<h2 class="h5 mt-4">10. Changes</h2>
+<p>If we change this policy, we will update the date above.</p>
+</div></article>
+{% endblock %}

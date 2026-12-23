@@ -64,6 +64,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'ads.context.site',
             ],
         },
     },
@@ -139,3 +140,8 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+SITE_NAME = "Anunțuri"
+OPERATOR_NAME = "YOUR NAME OR COMPANY NAME"
+OPERATOR_ADDRESS = "YOUR ADDRESS IN MOLDOVA"
+CONTACT_EMAIL = "you@example.md"

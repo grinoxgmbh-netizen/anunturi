@@ -54,3 +54,24 @@ msgstr "Încă nu sunt anunțuri."
 
 msgid "No photo"
 msgstr "Fără foto"
+
+msgid "Terms of Use"
+msgstr "Termeni și condiții"
+
+msgid "Privacy Policy"
+msgstr "Politica de confidențialitate"
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "Page not found"
+msgstr "Pagina nu a fost găsită"
+
+msgid "This page does not exist, or the ad has expired or been removed."
+msgstr "Această pagină nu există sau anunțul a expirat ori a fost șters."
+
+msgid "Go to the home page"
+msgstr "Mergi la prima pagină"
+
+msgid "By creating an account you accept the <a href=\"%(terms_url)s\">Terms of Use</a> and the <a href=\"%(privacy_url)s\">Privacy Policy</a>."
+msgstr "Prin crearea unui cont accepți <a href=\"%(terms_url)s\">Termenii și condițiile</a> și <a href=\"%(privacy_url)s\">Politica de confidențialitate</a>."

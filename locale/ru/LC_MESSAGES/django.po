@@ -54,3 +54,24 @@ msgstr "Объявлений пока нет."
 
 msgid "No photo"
 msgstr "Нет фото"
+
+msgid "Terms of Use"
+msgstr "Условия использования"
+
+msgid "Privacy Policy"
+msgstr "Политика конфиденциальности"
+
+msgid "Contact"
+msgstr "Контакты"
+
+msgid "Page not found"
+msgstr "Страница не найдена"
+
+msgid "This page does not exist, or the ad has expired or been removed."
+msgstr "Такой страницы нет, либо срок объявления истёк или оно удалено."
+
+msgid "Go to the home page"
+msgstr "На главную"
+
+msgid "By creating an account you accept the <a href=\"%(terms_url)s\">Terms of Use</a> and the <a href=\"%(privacy_url)s\">Privacy Policy</a>."
+msgstr "Создавая аккаунт, вы принимаете <a href=\"%(terms_url)s\">Условия использования</a> и <a href=\"%(privacy_url)s\">Политику конфиденциальности</a>."

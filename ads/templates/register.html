@@ -9,6 +9,8 @@
         <form method="post">
           {% csrf_token %}
           {{ form.as_p }}
+          {% url 'terms' as terms_url %}{% url 'privacy' as privacy_url %}
+          <p class="small text-muted mt-3">{% blocktrans %}By creating an account you accept the <a href="{{ terms_url }}">Terms of Use</a> and the <a href="{{ privacy_url }}">Privacy Policy</a>.{% endblocktrans %}</p>
           <button class="btn btn-primary">{% trans "Create account" %}</button>
         </form>
       </div>
