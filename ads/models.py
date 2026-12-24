@@ -79,16 +79,16 @@ class Photo(models.Model):
         if self._state.adding and self.image:
             img = Image.open(self.image)
             img = ImageOps.exif_transpose(img).convert("RGB")
-            self.image = self._resized(img, 1600)
-            self.thumb = self._resized(img, 400)
+            self.image = self._resized(img, settings.PHOTO_MAX_SIZE, settings.PHOTO_QUALITY)
+            self.thumb = self._resized(img, settings.THUMB_SIZE, settings.THUMB_QUALITY)
         super().save(*args, **kwargs)
 
     @staticmethod
-    def _resized(img, size):
+    def _resized(img, size, quality):
         copy = img.copy()
         copy.thumbnail((size, size))
         buffer = BytesIO()
-        copy.save(buffer, "JPEG", quality=82, optimize=True)
+        copy.save(buffer, "JPEG", quality=quality, optimize=True, progressive=True)
         return ContentFile(buffer.getvalue(), name=f"{uuid.uuid4().hex}.jpg")
 
     def delete(self, *args, **kwargs):
@@ -99,6 +99,7 @@ class Photo(models.Model):
     @property
     def small_url(self):
         return (self.thumb or self.image).url
+
 
 class Report(models.Model):
     ad = models.ForeignKey(Ad, on_delete=models.CASCADE, related_name="reports")

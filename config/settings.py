@@ -145,3 +145,12 @@ SITE_NAME = "Anunțuri"
 OPERATOR_NAME = "YOUR NAME OR COMPANY NAME"
 OPERATOR_ADDRESS = "YOUR ADDRESS IN MOLDOVA"
 CONTACT_EMAIL = "you@example.md"
+
+# Photos: smaller files = more ads fit on the disk
+PHOTO_MAX_SIZE = 1280      # longest side in pixels (was 1600)
+PHOTO_QUALITY = 78         # JPEG quality (was 82)
+THUMB_SIZE = 400
+THUMB_QUALITY = 72
+
+# Expired ads are deleted for good this many days after they expire
+EXPIRED_AD_RETENTION_DAYS = 60
