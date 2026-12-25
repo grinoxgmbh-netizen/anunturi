@@ -1,5 +1,6 @@
+from django.conf import settings
 from django.utils.translation import get_language
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from django.core.paginator import Paginator
@@ -187,3 +188,27 @@ def saved_ads(request):
 def legal_page(request, page):
     lang = (get_language() or "ro")[:2]
     return render(request, [f"legal/{page}_{lang}.html", f"legal/{page}_en.html"])
+
+def robots_txt(request):
+    if settings.ALLOW_INDEXING:
+        lines = [
+            "User-agent: *",
+            "Disallow: /admin/",
+            "Disallow: /i18n/",
+            "Disallow: /*/accounts/",
+            "Disallow: /*/register/",
+            "Disallow: /*/add/",
+            "Disallow: /*/my/",
+            "Disallow: /*/saved/",
+            "Disallow: /*/account/",
+            "Disallow: /*/ad/*/edit/",
+            "Disallow: /*/ad/*/delete/",
+            "Disallow: /*/ad/*/renew/",
+            "Disallow: /*/ad/*/report/",
+            "Disallow: /*/ad/*/favorite/",
+            "Disallow: /*?",
+            f"Sitemap: {request.build_absolute_uri('/sitemap.xml')}",
+        ]
+    else:
+        lines = ["User-agent: *", "Disallow: /"]
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain")

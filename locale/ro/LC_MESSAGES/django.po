@@ -75,3 +75,6 @@ msgstr "Mergi la prima pagină"
 
 msgid "By creating an account you accept the <a href=\"%(terms_url)s\">Terms of Use</a> and the <a href=\"%(privacy_url)s\">Privacy Policy</a>."
 msgstr "Prin crearea unui cont accepți <a href=\"%(terms_url)s\">Termenii și condițiile</a> și <a href=\"%(privacy_url)s\">Politica de confidențialitate</a>."
+
+msgid "Classified ads in Moldova: cars, real estate, phones and more."
+msgstr "Anunțuri în Moldova: mașini, imobiliare, telefoane și multe altele."

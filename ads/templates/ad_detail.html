@@ -1,5 +1,16 @@
 {% extends "base.html" %}
 {% load i18n %}
+{% block title %}{{ ad.title }} – {{ ad.price }} {{ ad.currency }}{% endblock %}
+{% block meta %}
+  <meta name="description" content="{{ ad.description|truncatechars:155 }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ ad.title }} – {{ ad.price }} {{ ad.currency }}">
+  <meta property="og:description" content="{{ ad.description|truncatechars:155 }}">
+  {% with photo=ad.photos.first %}{% if photo %}
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ photo.image.url }}">
+  {% endif %}{% endwith %}
+{% endblock %}
 {% block content %}
 
 {% if not ad.is_active %}

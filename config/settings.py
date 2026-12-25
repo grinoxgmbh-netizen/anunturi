@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'ads',
+    'django.contrib.sitemaps',
 ]
 
 MIDDLEWARE = [
@@ -154,3 +155,5 @@ THUMB_QUALITY = 72
 
 # Expired ads are deleted for good this many days after they expire
 EXPIRED_AD_RETENTION_DAYS = 60
+# Keep search engines out until launch day (set ALLOW_INDEXING=True in the live .env)
+ALLOW_INDEXING = os.getenv("ALLOW_INDEXING", "False") == "True"
