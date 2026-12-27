@@ -35,11 +35,13 @@ def ad_list(request, slug=None):
 
     ads = (Ad.objects.filter(expires__gt=timezone.now())
            .select_related("category").prefetch_related("photos"))
+    picked = None
     if category:
-        ads = ads.filter(Q(category=category) | Q(category__parent=category))
+        ads = ads.filter(category_id__in=category.family_ids())
     elif cat_param:
-        ads = ads.filter(Q(category__slug=cat_param) |
-                         Q(category__parent__slug=cat_param))
+        picked = Category.objects.filter(slug=cat_param).first()
+        if picked:
+            ads = ads.filter(category_id__in=picked.family_ids())
     for word in normalize(q).split():
         ads = ads.filter(search_text__contains=word)
     if town:
@@ -74,10 +76,8 @@ def ad_list(request, slug=None):
     chips = []
     if q:
         chips.append((f"“{q}”", without("q")))
-    if cat_param and not category:
-        picked = Category.objects.filter(slug=cat_param).first()
-        if picked:
-            chips.append((str(picked), without("category")))
+    if picked:
+        chips.append((picked.path, without("category")))
     if town:
         chips.append((town, without("town")))
     if price_min.isdigit():
@@ -103,8 +103,7 @@ def ad_list(request, slug=None):
         "sort": sort, "cat_param": cat_param, "chips": chips,
     })
 
-
-
+    # "Show more": each click shows the next PER_PAGE ads under the ones already shown
 def ad_detail(request, pk):
     ad = get_object_or_404(Ad, pk=pk)
     if not ad.is_active and request.user != ad.owner:

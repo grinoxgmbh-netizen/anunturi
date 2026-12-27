@@ -156,11 +156,12 @@
     t.addEventListener("input", update); update();
   });
 
-  /* ---------- category picker (the plain <select> still works without JavaScript) ---------- */
+  /* ---------- category picker: any number of levels (the plain <select> still works without JavaScript) ---------- */
   var tree = JSON.parse($("cat-data").textContent);
   var sel = $("id_category"), pickBtn = $("cat-btn"), pickLabel = $("cat-label");
   var list = $("cat-list"), back = $("cat-back"), search = $("cat-search"), title = $("catTitle");
   var modal = new bootstrap.Modal($("catModal"));
+  var stack = [];
   sel.hidden = true; sel.required = false; pickBtn.hidden = false;
 
   function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
@@ -172,48 +173,51 @@
     if (chevron) { var c = document.createElement("span"); c.className = "text-body-secondary"; c.textContent = "›"; b.appendChild(c); }
     b.addEventListener("click", handler); li.appendChild(b); list.appendChild(li);
   }
-  function choose(c, parent) {
-    sel.value = c.id;
-    pickLabel.textContent = parent ? parent.label + " › " + c.label : c.label;
-    pickLabel.classList.remove("text-body-secondary");
+  function choose(id, text) {
+    sel.value = id; pickLabel.textContent = text; pickLabel.classList.remove("text-body-secondary");
     $("cat-err").hidden = true; pickBtn.parentNode.classList.remove("has-error");
     modal.hide(); updateProgress();
   }
-  function showParents() {
-    list.innerHTML = ""; back.classList.add("d-none"); title.textContent = cfg.chooseCat;
-    tree.forEach(function (p) {
-      item((p.icon ? p.icon + "  " : "") + p.label, null, p.children.length > 0, function () {
-        if (p.children.length) showChildren(p); else choose(p, null);
+  function showLevel() {
+    list.innerHTML = "";
+    back.classList.toggle("d-none", stack.length === 0);
+    title.textContent = stack.length ? stack[stack.length - 1].label : cfg.chooseCat;
+    var nodes = stack.length ? stack[stack.length - 1].children : tree;
+    nodes.forEach(function (n) {
+      var hasKids = n.children.length > 0;
+      var prefix = (!stack.length && n.icon) ? n.icon + "  " : "";
+      item(prefix + n.label, null, hasKids, function () {
+        if (hasKids) { stack.push(n); showLevel(); }
+        else choose(n.id, stack.map(function (x) { return x.label; }).concat(n.label).join(" › "));
       });
     });
   }
-  function showChildren(p) {
-    list.innerHTML = ""; back.classList.remove("d-none"); title.textContent = p.label; search.value = "";
-    p.children.forEach(function (c) { item(c.label, null, false, function () { choose(c, p); }); });
-  }
   function showResults(q) {
     list.innerHTML = ""; back.classList.add("d-none"); title.textContent = cfg.chooseCat;
-    var n = 0;
-    tree.forEach(function (p) {
-      if (p.children.length) {
-        p.children.forEach(function (c) {
-          if (norm(p.label + " " + c.label).indexOf(q) !== -1) { n++; item(c.label, p.label, false, function () { choose(c, p); }); }
-        });
-      } else if (norm(p.label).indexOf(q) !== -1) { n++; item(p.label, null, false, function () { choose(p, null); }); }
-    });
-    if (!n) { var li = document.createElement("li"); li.className = "p-3 text-body-secondary"; li.textContent = cfg.noResults; list.appendChild(li); }
+    var found = 0;
+    (function walk(nodes, trail) {
+      nodes.forEach(function (c) {
+        var path = trail.concat(c.label);
+        if (c.children.length) { walk(c.children, path); return; }
+        if (norm(path.join(" ")).indexOf(q) !== -1) {
+          found++;
+          item(c.label, trail.join(" › "), false, function () { choose(c.id, path.join(" › ")); });
+        }
+      });
+    })(tree, []);
+    if (!found) { var li = document.createElement("li"); li.className = "p-3 text-body-secondary"; li.textContent = cfg.noResults; list.appendChild(li); }
   }
-  search.addEventListener("input", function () { var q = norm(search.value.trim()); if (q) showResults(q); else showParents(); });
-  back.addEventListener("click", function () { search.value = ""; showParents(); });
-  pickBtn.addEventListener("click", function () { search.value = ""; showParents(); modal.show(); });
+  search.addEventListener("input", function () { var q = norm(search.value.trim()); if (q) showResults(q); else showLevel(); });
+  back.addEventListener("click", function () { stack.pop(); showLevel(); });
+  pickBtn.addEventListener("click", function () { stack = []; search.value = ""; showLevel(); modal.show(); });
 
-  if (sel.value) {
-    tree.forEach(function (p) {
-      if (String(p.id) === sel.value) { pickLabel.textContent = p.label; }
-      p.children.forEach(function (c) { if (String(c.id) === sel.value) pickLabel.textContent = p.label + " › " + c.label; });
+  (function find(nodes, trail) {
+    nodes.forEach(function (c) {
+      var path = trail.concat(c.label);
+      if (sel.value && String(c.id) === sel.value) { pickLabel.textContent = path.join(" › "); pickLabel.classList.remove("text-body-secondary"); }
+      find(c.children, path);
     });
-    pickLabel.classList.remove("text-body-secondary");
-  }
+  })(tree, []);
 
   /* ---------- photos ---------- */
   var input = $("id_photos"), grid = $("photo-grid"), prev = $("previews"), addTile = $("add-tile");

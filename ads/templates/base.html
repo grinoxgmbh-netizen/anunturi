@@ -22,7 +22,7 @@
     })();
   </script>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="{% static 'ads/site.css' %}?v=6" rel="stylesheet">
+  <link href="{% static 'ads/site.css' %}?v=7" rel="stylesheet">
 </head>
 <body class="bg-body d-flex flex-column min-vh-100 {% block bodyclass %}{% endblock %}">
 
@@ -72,8 +72,8 @@
 
     <div class="d-flex align-items-center gap-2 gap-md-3 py-2">
       <a class="brand" href="{% url 'home' %}">{{ site.name }}</a>
-      <button id="mega-toggle" class="btn btn-outline-secondary d-none d-md-inline-flex gap-1" type="button"
-              aria-expanded="false" aria-controls="megamenu">▦ {% trans "All categories" %}</button>
+      <button id="mega-toggle" class="btn btn-outline-secondary d-none d-md-inline-flex gap-2" type="button"
+              aria-expanded="false" aria-controls="megamenu"><span>▦</span><span>{% trans "All categories" %}</span></button>
       <form class="header-search" action="{% url 'ad_list' %}" role="search">
         <div class="input-group">
           <input class="form-control" name="q" placeholder="{% trans 'Search ads' %}" value="{{ request.GET.q }}">
@@ -85,21 +85,35 @@
   </div>
 
   <div id="megamenu" class="mega" hidden>
+    <div class="mega-top d-lg-none">
+      <b>{% trans "All categories" %}</b>
+      <button type="button" class="btn-close" data-close-menu aria-label="Close"></button>
+    </div>
     <div class="container mega-inner">
       <ul class="mega-list">
         {% for c in menu_categories %}
-          <li><a class="mega-link{% if forloop.first %} active{% endif %}" data-pane="pane{{ c.pk }}"
-                 href="{% url 'category' c.slug %}">{{ c.icon }} {{ c.label }}</a></li>
+          <li>
+            <button type="button" class="mega-link{% if forloop.first %} active{% endif %}" data-pane="pane{{ c.pk }}">
+              <span class="mega-ico">{{ c.icon|default:"🏷️" }}</span>
+              <span class="mega-name">{{ c.label }}</span>
+              <span class="mega-chev" aria-hidden="true">›</span>
+            </button>
+          </li>
         {% endfor %}
-        <li><a class="mega-link" href="{% url 'ad_list' %}">{% trans "All ads" %}</a></li>
       </ul>
-      <div class="d-none d-lg-block">
+      <div class="mega-panes">
         {% for c in menu_categories %}
           <div class="mega-pane{% if forloop.first %} show{% endif %}" id="pane{{ c.pk }}">
-            <a class="h4 d-block mb-3 text-body text-decoration-none" href="{% url 'category' c.slug %}">{{ c.label }}</a>
+            <button type="button" class="mega-back d-lg-none" data-mega-back>‹ {% trans "All categories" %}</button>
+            <a class="mega-title" href="{% url 'category' c.slug %}">{{ c.label }}</a>
             <div class="mega-cols">
-              {% for sub in c.children.all %}
-                <a href="{% url 'category' sub.slug %}">{{ sub.label }}</a>
+              {% for g in c.children.all %}
+                <div class="mega-group">
+                  <a class="mega-head" href="{% url 'category' g.slug %}">{{ g.label }}</a>
+                  {% for i in g.children.all %}
+                    <a class="mega-item" href="{% url 'category' i.slug %}">{{ i.label }}</a>
+                  {% endfor %}
+                </div>
               {% endfor %}
             </div>
           </div>
@@ -154,7 +168,7 @@
 
 <nav class="tabbar d-md-none" aria-label="Main">
   <a class="tab{% if request.resolver_match.url_name == 'home' %} active{% endif %}" href="{% url 'home' %}"><span class="ti">⌂</span><span>{% trans "Home" %}</span></a>
-  <button class="tab" type="button" id="tab-cats"><span class="ti">▦</span><span>{% trans "Categories" %}</span></button>
+  <button class="tab" type="button" id="tab-cats" data-open-menu><span class="ti">▦</span><span>{% trans "Categories" %}</span></button>
   <a class="tab-add" href="{% url 'add_ad' %}" aria-label="{% trans 'Add ad' %}">+</a>
   <a class="tab{% if request.resolver_match.url_name == 'saved' %} active{% endif %}" href="{% url 'saved' %}"><span class="ti">♡</span><span>{% trans "Saved" %}</span></a>
   <button class="tab" type="button" data-bs-toggle="offcanvas" data-bs-target="#accountSheet"><span class="ti">{% if user.is_authenticated %}<span class="avatar avatar-sm">{{ user.username|first|upper }}</span>{% else %}☺{% endif %}</span><span>{% trans "Account" %}</span></button>
@@ -206,24 +220,44 @@
   });
 
   (function () {
-    var btn = document.getElementById("mega-toggle"), panel = document.getElementById("megamenu");
-    if (!btn || !panel) return;
-    function setOpen(open) { panel.hidden = !open; btn.setAttribute("aria-expanded", open); }
-    btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(panel.hidden); });
-    var tab = document.getElementById("tab-cats");
-    if (tab) tab.addEventListener("click", function (e) { e.stopPropagation(); setOpen(panel.hidden); });
-    document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) setOpen(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
-    panel.querySelectorAll(".mega-link[data-pane]").forEach(function (a) {
-      function show() {
-        panel.querySelectorAll(".mega-link").forEach(function (x) { x.classList.remove("active"); });
-        panel.querySelectorAll(".mega-pane").forEach(function (p) { p.classList.remove("show"); });
-        a.classList.add("active");
-        var pane = document.getElementById(a.dataset.pane);
-        if (pane) pane.classList.add("show");
+    var panel = document.getElementById("megamenu");
+    if (!panel) return;
+    var mainBtn = document.getElementById("mega-toggle");
+    function desktop() { return window.matchMedia("(min-width: 992px)").matches; }
+    function setOpen(open) {
+      panel.hidden = !open;
+      document.documentElement.classList.toggle("menu-open", open && !desktop());
+      if (mainBtn) {
+        mainBtn.setAttribute("aria-expanded", open);
+        mainBtn.firstElementChild.textContent = open ? "✕" : "▦";
       }
-      a.addEventListener("mouseenter", show);
-      a.addEventListener("focus", show);
+      if (!open) panel.classList.remove("has-pane");
+    }
+    document.querySelectorAll("#mega-toggle, [data-open-menu]").forEach(function (t) {
+      t.addEventListener("click", function (e) { e.stopPropagation(); setOpen(panel.hidden); });
+    });
+    panel.querySelectorAll("[data-close-menu]").forEach(function (b) {
+      b.addEventListener("click", function () { setOpen(false); });
+    });
+    document.addEventListener("click", function (e) {
+      if (!panel.hidden && desktop() && !panel.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+
+    function show(link) {
+      panel.querySelectorAll(".mega-link").forEach(function (x) { x.classList.remove("active"); });
+      panel.querySelectorAll(".mega-pane").forEach(function (p) { p.classList.remove("show"); });
+      link.classList.add("active");
+      var pane = document.getElementById(link.dataset.pane);
+      if (pane) pane.classList.add("show");
+    }
+    panel.querySelectorAll(".mega-link").forEach(function (link) {
+      link.addEventListener("mouseenter", function () { if (desktop()) show(link); });
+      link.addEventListener("focus", function () { if (desktop()) show(link); });
+      link.addEventListener("click", function () { show(link); panel.classList.add("has-pane"); panel.scrollTop = 0; });
+    });
+    panel.querySelectorAll("[data-mega-back]").forEach(function (b) {
+      b.addEventListener("click", function () { panel.classList.remove("has-pane"); });
     });
   })();
 </script>

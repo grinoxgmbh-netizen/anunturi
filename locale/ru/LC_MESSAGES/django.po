@@ -165,3 +165,6 @@ msgstr "Всё заполнено."
 
 msgid "By publishing you agree to the <a href=\"%(terms_url)s\">Terms of Use</a> and the <a href=\"%(privacy_url)s\">Privacy Policy</a>."
 msgstr "Публикуя объявление, вы принимаете <a href=\"%(terms_url)s\">Условия использования</a> и <a href=\"%(privacy_url)s\">Политику конфиденциальности</a>."
+
+msgid "All categories"
+msgstr "Все категории"

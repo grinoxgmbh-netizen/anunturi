@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.db.models import Prefetch
 
 from .models import Category, Favorite
 
@@ -11,7 +12,8 @@ def site(request):
             "address": settings.OPERATOR_ADDRESS,
             "email": settings.CONTACT_EMAIL,
         },
-        "menu_categories": Category.objects.filter(parent=None).prefetch_related("children"),
+        "menu_categories": Category.objects.filter(parent=None).prefetch_related(
+            Prefetch("children", queryset=Category.objects.prefetch_related("children"))),
         "fav_ids": set(),
     }
     if request.user.is_authenticated:

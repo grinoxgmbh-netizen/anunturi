@@ -8,6 +8,7 @@ from datetime import timedelta
 from django.utils import timezone
 from django.db import models
 
+
 class Category(models.Model):
     name = models.CharField(max_length=100, verbose_name="Name (Romanian)")
     name_ru = models.CharField(max_length=100, blank=True, default="",
@@ -33,10 +34,43 @@ class Category(models.Model):
         lang = (get_language() or "ro")[:2]
         return {"ru": self.name_ru, "en": self.name_en}.get(lang) or self.name
 
+    @property
+    def ancestors(self):
+        chain, node = [], self.parent
+        while node and len(chain) < 5:
+            chain.insert(0, node)
+            node = node.parent
+        return chain
+
+    @property
+    def path(self):
+        return " › ".join(c.label for c in self.ancestors + [self])
+
+    def family_ids(self):
+        """This category plus everything below it (up to 3 levels)."""
+        ids, level = [self.pk], [self.pk]
+        for _ in range(3):
+            level = list(Category.objects.filter(parent_id__in=level)
+                         .values_list("pk", flat=True))
+            if not level:
+                break
+            ids += level
+        return ids
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        node, depth = self.parent, 1
+        while node:
+            if self.pk and node.pk == self.pk:
+                raise ValidationError("A category cannot be its own parent.")
+            depth += 1
+            node = node.parent
+        if depth > 3:
+            raise ValidationError("Categories can be at most 3 levels deep.")
+
     def __str__(self):
-        return f"{self.parent.label} › {self.label}" if self.parent else self.label
-
-
+        return self.path
+    
 # Create your models here.
 from django.conf import settings
 

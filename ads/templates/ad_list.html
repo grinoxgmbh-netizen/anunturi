@@ -5,7 +5,7 @@
 
 <nav class="small mb-2" aria-label="breadcrumb">
   <a href="{% url 'home' %}">{% trans "Home" %}</a>
-  {% if category.parent %} › <a href="{% url 'category' category.parent.slug %}">{{ category.parent.label }}</a>{% endif %}
+  {% for a in category.ancestors %} › <a href="{% url 'category' a.slug %}">{{ a.label }}</a>{% endfor %}
   {% if category %} › <span class="text-body-secondary">{{ category.label }}</span>{% endif %}
 </nav>
 

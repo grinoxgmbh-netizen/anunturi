@@ -3,13 +3,12 @@
 {% block content %}
 
 <section class="position-relative mb-4">
-    <div class="cat-carousel" id="catCarousel">
-    <a class="cc" href="{% url 'ad_list' %}">{% trans "All ads" %}<i>⋯</i></a>
+  <div class="cat-carousel" id="catCarousel">
+    <button type="button" class="cc" data-open-menu>{% trans "All categories" %}<i>⋯</i></button>
     {% for c in menu_categories %}
       <a class="cc" href="{% url 'category' c.slug %}">{{ c.label }}<i>{{ c.icon|default:"🏷️" }}</i></a>
     {% endfor %}
   </div>
-  
   <button class="car-btn prev" type="button" aria-label="{% trans 'Previous' %}" hidden>‹</button>
   <button class="car-btn next" type="button" aria-label="{% trans 'Next' %}">›</button>
 </section>

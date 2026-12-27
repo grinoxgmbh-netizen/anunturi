@@ -165,3 +165,6 @@ msgstr "Totul este completat."
 
 msgid "By publishing you agree to the <a href=\"%(terms_url)s\">Terms of Use</a> and the <a href=\"%(privacy_url)s\">Privacy Policy</a>."
 msgstr "Prin publicare accepți <a href=\"%(terms_url)s\">Termenii și condițiile</a> și <a href=\"%(privacy_url)s\">Politica de confidențialitate</a>."
+
+msgid "All categories"
+msgstr "Toate categoriile"

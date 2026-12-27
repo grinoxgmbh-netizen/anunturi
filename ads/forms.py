@@ -31,6 +31,17 @@ class TelInput(forms.TextInput):
     input_type = "tel"
 
 
+def _leaves(node, trail=()):
+    trail = trail + (node.label,)
+    kids = list(node.children.all())
+    if not kids:
+        return [(node.pk, " › ".join(trail))]
+    out = []
+    for kid in kids:
+        out += _leaves(kid, trail)
+    return out
+
+
 class AdForm(forms.ModelForm):
     towns = TOWNS   # used by the town suggestions in the template
 
@@ -74,12 +85,14 @@ class AdForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         choices = [("", _("Choose a category"))]
-        for parent in Category.objects.filter(parent=None).prefetch_related("children"):
-            kids = list(parent.children.all())
-            if kids:
-                choices.append((parent.label, [(k.pk, k.label) for k in kids]))
+        top = Category.objects.filter(parent=None).prefetch_related(
+            "children__children__children")
+        for p in top:
+            leaves = _leaves(p)
+            if len(leaves) == 1 and leaves[0][0] == p.pk:
+                choices.append((p.pk, p.label))
             else:
-                choices.append((parent.pk, parent.label))
+                choices.append((p.label, leaves))
         self.fields["category"].choices = choices
 
     def clean_category(self):
