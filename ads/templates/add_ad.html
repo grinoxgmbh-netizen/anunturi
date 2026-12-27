@@ -1,31 +1,359 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n seo %}
+{% block title %}{% if ad %}{% trans "Edit ad" %}{% else %}{% trans "Post a new ad" %}{% endif %} – {{ site.name }}{% endblock %}
+{% block bodyclass %}no-tabbar{% endblock %}
 {% block content %}
-<div class="row justify-content-center">
-  <div class="col-lg-7">
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <h1 class="h4 mb-3">{% trans "Your ad" %}</h1>
-        <form method="post" enctype="multipart/form-data">
-          {% csrf_token %}
-          {{ form.as_p }}
 
-          {% if ad and ad.photos.all %}
-            <p class="mb-1">{% trans "Current photos (tick to remove):" %}</p>
-            <div class="d-flex flex-wrap gap-3 mb-3">
-              {% for photo in ad.photos.all %}
-                <label class="text-center small">
-                  <img src="{{ photo.small_url }}" width="100" class="rounded d-block mb-1" alt="">
-                  <input type="checkbox" name="remove_photos" value="{{ photo.pk }}"> {% trans "Remove" %}
-                </label>
-              {% endfor %}
+<h1 class="h3 fw-bold mb-3">{% if ad %}{% trans "Edit ad" %}{% else %}{% trans "Post a new ad" %}{% endif %}</h1>
+
+{% if form.errors %}
+  <div class="alert alert-danger" role="alert">
+    {% trans "Please fix the fields marked in red. If you had chosen photos, select them again." %}
+  </div>
+{% endif %}
+
+{% category_data as tree %}{{ tree|json_script:"cat-data" }}
+
+<form method="post" enctype="multipart/form-data" id="adform">
+  {% csrf_token %}
+  <datalist id="towns">{% for t in form.towns %}<option value="{{ t }}">{% endfor %}</datalist>
+  <div id="form-config" hidden
+       data-cover="{% trans 'Cover' %}" data-make-cover="{% trans 'Make cover' %}"
+       data-remove="{% trans 'Remove' %}"
+       data-not-image="{% trans 'Only images are allowed.' %}"
+       data-limit="{% trans 'You can add up to 8 photos.' %}"
+       data-too-big="{% trans 'A photo is larger than 5 MB.' %}"
+       data-choose-cat="{% trans 'Choose a category' %}"
+       data-no-results="{% trans 'No results' %}"
+       data-all-done="{% trans 'Everything is filled in.' %}"
+       data-f-category="{% trans 'Category' %}" data-f-photos="{% trans 'Add a photo (recommended)' %}"
+       data-f-title="{% trans 'Title' %}" data-f-description="{% trans 'Description' %}"
+       data-f-price="{% trans 'Price' %}" data-f-town="{% trans 'Town' %}"
+       data-f-phone="{% trans 'Phone' %}"></div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+
+      <section class="card border-0 shadow-sm mb-3" id="sec-category"><div class="card-body">
+        <h2 class="h5 mb-3"><span class="step">1</span>{% trans "Category" %}</h2>
+        <div class="{% if form.category.errors %}has-error{% endif %}">
+          {{ form.category }}
+          <button type="button" id="cat-btn" class="pick-row" hidden>
+            <span id="cat-label" class="text-body-secondary">{% trans "Choose a category" %}</span><span aria-hidden="true">›</span>
+          </button>
+          <div id="cat-err" class="text-danger small mt-1" hidden>{% trans "Choose a category." %}</div>
+          {% for e in form.category.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+        </div>
+      </div></section>
+
+      <section class="card border-0 shadow-sm mb-3" id="sec-photos"><div class="card-body">
+        <h2 class="h5 mb-1"><span class="step">2</span>{% trans "Photos" %} <small class="text-body-secondary fw-normal" id="photo-count"></small></h2>
+        <p class="form-text mt-0">{% trans "Up to 8 photos. The first one is the cover. Clear photos taken in daylight sell faster." %}</p>
+
+        <div class="photo-grid" id="photo-grid">
+          {% for photo in ad.photos.all %}
+            <div class="pv existing">
+              <img src="{{ photo.small_url }}" alt="">
+              <input type="checkbox" name="remove_photos" value="{{ photo.pk }}" hidden>
+              <button type="button" class="pv-x" aria-label="{% trans 'Remove' %}">✕</button>
             </div>
-          {% endif %}
+          {% endfor %}
+          <span class="contents" id="previews"></span>
+          <label for="id_photos" class="pv add" id="add-tile"><span aria-hidden="true">＋</span><small>{% trans "Add photos" %}</small></label>
+        </div>
+        {{ form.photos }}
+        <div id="photo-msg" class="small text-danger mt-2" role="alert"></div>
+        {% for e in form.photos.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div></section>
 
-          <button class="btn btn-primary">{% trans "Publish" %}</button>
-        </form>
+      <section class="card border-0 shadow-sm mb-3"><div class="card-body">
+        <h2 class="h5 mb-3"><span class="step">3</span>{% trans "Title and description" %}</h2>
+        {% include "_field.html" with field=form.title %}
+        <div class="form-text text-end mt-n2 mb-3"><span data-count-for="id_title">0</span>/120</div>
+        {% include "_field.html" with field=form.description %}
+      </div></section>
+
+      <section class="card border-0 shadow-sm mb-3"><div class="card-body">
+        <h2 class="h5 mb-3"><span class="step">4</span>{% trans "Price" %}</h2>
+        <div class="row g-2">
+          <div class="col-7">{% include "_field.html" with field=form.price %}</div>
+          <div class="col-5">{% include "_field.html" with field=form.currency %}</div>
+        </div>
+      </div></section>
+
+      <section class="card border-0 shadow-sm mb-3"><div class="card-body">
+        <h2 class="h5 mb-3"><span class="step">5</span>{% trans "Contact" %}</h2>
+        <div class="row g-2">
+          <div class="col-md-6">{% include "_field.html" with field=form.town %}</div>
+          <div class="col-md-6">{% include "_field.html" with field=form.phone %}</div>
+        </div>
+      </div></section>
+
+      {% url 'terms' as terms_url %}{% url 'privacy' as privacy_url %}
+      <p class="small text-body-secondary">{% blocktrans %}By publishing you agree to the <a href="{{ terms_url }}">Terms of Use</a> and the <a href="{{ privacy_url }}">Privacy Policy</a>.{% endblocktrans %}</p>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="side-sticky">
+        <div class="card border-0 shadow-sm"><div class="card-body">
+          <h2 class="h6 fw-bold">{% trans "Tips for a quick sale" %}</h2>
+          <ul class="small text-body-secondary ps-3 mb-0">
+            <li class="mb-1">{% trans "Take clear photos in daylight, from several sides." %}</li>
+            <li class="mb-1">{% trans "Describe the condition honestly, including flaws." %}</li>
+            <li class="mb-1">{% trans "Set a fair price. Check similar ads first." %}</li>
+            <li>{% trans "Never send money in advance or share bank card codes." %}</li>
+          </ul>
+        </div></div>
       </div>
     </div>
   </div>
+
+  <div class="form-actions mt-3">
+    <div class="collapse" id="todo"><ul id="todo-list" class="small mb-2 ps-3 pt-2"></ul></div>
+    <div class="container d-flex align-items-center gap-3">
+      <button type="button" class="progress-btn d-flex align-items-center gap-2 flex-grow-1 text-start"
+              data-bs-toggle="collapse" data-bs-target="#todo" aria-expanded="false" aria-controls="todo">
+        <span class="ring" id="ring"></span>
+        <span class="small lh-sm"><span class="text-body-secondary d-block">{% trans "Required fields" %}</span><b id="pct-text">0%</b> {% trans "completed" %}</span>
+        <span class="ms-auto" aria-hidden="true">⌄</span>
+      </button>
+      <a class="btn btn-outline-secondary d-none d-sm-inline-block" href="{% if ad %}{% url 'ad_detail' ad.pk %}{% else %}{% url 'home' %}{% endif %}">{% trans "Cancel" %}</a>
+      <button class="btn btn-primary px-4" id="submit-btn" data-busy="{% trans 'Publishing…' %}"
+              data-label="{% if ad %}{% trans 'Save changes' %}{% else %}{% trans 'Publish' %}{% endif %}">{% if ad %}{% trans "Save changes" %}{% else %}{% trans "Publish" %}{% endif %}</button>
+    </div>
+  </div>
+</form>
+
+<div class="modal fade" id="catModal" tabindex="-1" aria-labelledby="catTitle" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen-sm-down modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn btn-link text-body fs-3 p-0 me-2 lh-1 d-none" id="cat-back" aria-label="{% trans 'Back' %}">‹</button>
+        <h2 class="modal-title h6 flex-grow-1 text-center m-0" id="catTitle">{% trans "Choose a category" %}</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="px-3 py-2 border-bottom">
+        <input type="search" id="cat-search" class="form-control" autocomplete="off"
+               placeholder="{% trans 'Search for category and subcategory' %}">
+      </div>
+      <div class="modal-body p-0"><ul class="list-unstyled m-0" id="cat-list"></ul></div>
+    </div>
+  </div>
 </div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var cfg = $("form-config").dataset, form = $("adform"), MAX = 8;
+
+  document.querySelectorAll("[data-count-for]").forEach(function (el) {
+    var t = $(el.dataset.countFor);
+    if (!t) return;
+    function update() { el.textContent = t.value.length; }
+    t.addEventListener("input", update); update();
+  });
+
+  /* ---------- category picker (the plain <select> still works without JavaScript) ---------- */
+  var tree = JSON.parse($("cat-data").textContent);
+  var sel = $("id_category"), pickBtn = $("cat-btn"), pickLabel = $("cat-label");
+  var list = $("cat-list"), back = $("cat-back"), search = $("cat-search"), title = $("catTitle");
+  var modal = new bootstrap.Modal($("catModal"));
+  sel.hidden = true; sel.required = false; pickBtn.hidden = false;
+
+  function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function item(main, sub, chevron, handler) {
+    var li = document.createElement("li"), b = document.createElement("button"), s = document.createElement("span");
+    b.type = "button"; b.className = "pick-item";
+    s.textContent = main; b.appendChild(s);
+    if (sub) { var small = document.createElement("small"); small.className = "text-body-secondary d-block"; small.textContent = sub; s.appendChild(small); }
+    if (chevron) { var c = document.createElement("span"); c.className = "text-body-secondary"; c.textContent = "›"; b.appendChild(c); }
+    b.addEventListener("click", handler); li.appendChild(b); list.appendChild(li);
+  }
+  function choose(c, parent) {
+    sel.value = c.id;
+    pickLabel.textContent = parent ? parent.label + " › " + c.label : c.label;
+    pickLabel.classList.remove("text-body-secondary");
+    $("cat-err").hidden = true; pickBtn.parentNode.classList.remove("has-error");
+    modal.hide(); updateProgress();
+  }
+  function showParents() {
+    list.innerHTML = ""; back.classList.add("d-none"); title.textContent = cfg.chooseCat;
+    tree.forEach(function (p) {
+      item((p.icon ? p.icon + "  " : "") + p.label, null, p.children.length > 0, function () {
+        if (p.children.length) showChildren(p); else choose(p, null);
+      });
+    });
+  }
+  function showChildren(p) {
+    list.innerHTML = ""; back.classList.remove("d-none"); title.textContent = p.label; search.value = "";
+    p.children.forEach(function (c) { item(c.label, null, false, function () { choose(c, p); }); });
+  }
+  function showResults(q) {
+    list.innerHTML = ""; back.classList.add("d-none"); title.textContent = cfg.chooseCat;
+    var n = 0;
+    tree.forEach(function (p) {
+      if (p.children.length) {
+        p.children.forEach(function (c) {
+          if (norm(p.label + " " + c.label).indexOf(q) !== -1) { n++; item(c.label, p.label, false, function () { choose(c, p); }); }
+        });
+      } else if (norm(p.label).indexOf(q) !== -1) { n++; item(p.label, null, false, function () { choose(p, null); }); }
+    });
+    if (!n) { var li = document.createElement("li"); li.className = "p-3 text-body-secondary"; li.textContent = cfg.noResults; list.appendChild(li); }
+  }
+  search.addEventListener("input", function () { var q = norm(search.value.trim()); if (q) showResults(q); else showParents(); });
+  back.addEventListener("click", function () { search.value = ""; showParents(); });
+  pickBtn.addEventListener("click", function () { search.value = ""; showParents(); modal.show(); });
+
+  if (sel.value) {
+    tree.forEach(function (p) {
+      if (String(p.id) === sel.value) { pickLabel.textContent = p.label; }
+      p.children.forEach(function (c) { if (String(c.id) === sel.value) pickLabel.textContent = p.label + " › " + c.label; });
+    });
+    pickLabel.classList.remove("text-body-secondary");
+  }
+
+  /* ---------- photos ---------- */
+  var input = $("id_photos"), grid = $("photo-grid"), prev = $("previews"), addTile = $("add-tile");
+  var msg = $("photo-msg"), counter = $("photo-count"), files = [], dragIndex = null;
+
+  function keptExisting() { return grid.querySelectorAll(".pv.existing:not(.removed)").length; }
+  function total() { return keptExisting() + files.length; }
+  function sync() {
+    var dt = new DataTransfer();
+    files.forEach(function (f) { dt.items.add(f); });
+    input.files = dt.files;
+    render();
+  }
+  function btn(cls, text, label, handler) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = cls; b.textContent = text;
+    if (label) b.setAttribute("aria-label", label);
+    b.addEventListener("click", handler); return b;
+  }
+  function markMain() {
+    grid.querySelectorAll(".pv-cover").forEach(function (x) { x.remove(); });
+    var first = grid.querySelector(".pv:not(.removed):not(.add)");
+    if (first) { var tag = document.createElement("span"); tag.className = "pv-cover"; tag.textContent = cfg.cover; first.appendChild(tag); }
+  }
+  function render() {
+    prev.innerHTML = "";
+    files.forEach(function (f, i) {
+      var box = document.createElement("div"); box.className = "pv"; box.draggable = true;
+      var img = document.createElement("img"); img.alt = ""; img.src = URL.createObjectURL(f);
+      img.onload = function () { URL.revokeObjectURL(img.src); };
+      box.appendChild(img);
+      if (keptExisting() === 0 && i > 0) {
+        box.appendChild(btn("pv-make", cfg.makeCover, null, function () { files.unshift(files.splice(i, 1)[0]); sync(); }));
+      }
+      box.appendChild(btn("pv-x", "✕", cfg.remove, function () { files.splice(i, 1); sync(); }));
+      box.addEventListener("dragstart", function () { dragIndex = i; });
+      box.addEventListener("dragend", function () { dragIndex = null; });
+      box.addEventListener("dragover", function (e) { if (dragIndex !== null) e.preventDefault(); });
+      box.addEventListener("drop", function (e) {
+        if (dragIndex === null) return;
+        e.preventDefault(); e.stopPropagation();
+        files.splice(i, 0, files.splice(dragIndex, 1)[0]); dragIndex = null; sync();
+      });
+      prev.appendChild(box);
+    });
+    markMain();
+    addTile.hidden = total() >= MAX;
+    counter.textContent = total() + " / " + MAX;
+    updateProgress();
+  }
+  grid.querySelectorAll(".pv.existing").forEach(function (tile) {
+    var cb = tile.querySelector("input"), x = tile.querySelector(".pv-x");
+    x.addEventListener("click", function () {
+      cb.checked = !cb.checked; tile.classList.toggle("removed", cb.checked);
+      x.textContent = cb.checked ? "↺" : "✕"; render();
+    });
+  });
+
+  async function shrink(file) {
+    try {
+      if (file.size < 600 * 1024) return file;
+      var bmp = await createImageBitmap(file, {imageOrientation: "from-image"});
+      var scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      var c = document.createElement("canvas");
+      c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      var blob = await new Promise(function (res) { c.toBlob(res, "image/jpeg", 0.85); });
+      if (!blob || blob.size >= file.size) return file;
+      return new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", {type: "image/jpeg"});
+    } catch (e) { return file; }
+  }
+  async function addFiles(list) {
+    msg.textContent = "";
+    var incoming = Array.from(list);
+    for (var k = 0; k < incoming.length; k++) {
+      var f = incoming[k];
+      if (!f.type || f.type.indexOf("image/") !== 0) { msg.textContent = cfg.notImage; continue; }
+      if (MAX - total() <= 0) { msg.textContent = cfg.limit; break; }
+      addTile.style.opacity = .5;
+      var small = await shrink(f);
+      if (small.size > 5 * 1024 * 1024) { msg.textContent = cfg.tooBig; continue; }
+      files.push(small);
+    }
+    addTile.style.opacity = "";
+    sync();
+  }
+  input.addEventListener("change", function () { addFiles(input.files); });
+  ["dragenter", "dragover"].forEach(function (ev) {
+    grid.addEventListener(ev, function (e) { if (dragIndex === null) { e.preventDefault(); grid.classList.add("over"); } });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    grid.addEventListener(ev, function (e) { e.preventDefault(); grid.classList.remove("over"); });
+  });
+  grid.addEventListener("drop", function (e) { if (dragIndex === null) addFiles(e.dataTransfer.files); });
+
+  /* ---------- "required fields" progress ---------- */
+  var ring = $("ring"), pctText = $("pct-text"), todo = $("todo-list");
+  var items = [
+    {label: cfg.fCategory, ok: function () { return !!sel.value; }, go: function () { $("sec-category").scrollIntoView({block: "center"}); pickBtn.focus({preventScroll: true}); }},
+    {label: cfg.fPhotos, ok: function () { return total() > 0; }, go: function () { $("sec-photos").scrollIntoView({block: "center"}); }},
+    {label: cfg.fTitle, ok: function () { return $("id_title").value.trim().length >= 5; }, field: "id_title"},
+    {label: cfg.fDescription, ok: function () { return $("id_description").value.trim().length >= 20; }, field: "id_description"},
+    {label: cfg.fPrice, ok: function () { return $("id_price").value !== ""; }, field: "id_price"},
+    {label: cfg.fTown, ok: function () { return $("id_town").value.trim() !== ""; }, field: "id_town"},
+    {label: cfg.fPhone, ok: function () { return $("id_phone").value.replace(/\D/g, "").length >= 8; }, field: "id_phone"}
+  ];
+  function updateProgress() {
+    var done = items.filter(function (i) { return i.ok(); }).length;
+    var pct = Math.round(done * 100 / items.length);
+    ring.style.setProperty("--p", pct); pctText.textContent = pct + "%";
+    todo.innerHTML = "";
+    items.forEach(function (i) {
+      if (i.ok()) return;
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = "#"; a.textContent = i.label;
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (i.field) { var el = $(i.field); el.scrollIntoView({block: "center"}); el.focus({preventScroll: true}); } else i.go();
+      });
+      li.appendChild(a); todo.appendChild(li);
+    });
+    if (done === items.length) { var ok = document.createElement("li"); ok.textContent = "✓ " + cfg.allDone; todo.appendChild(ok); }
+  }
+  form.addEventListener("input", updateProgress);
+
+  var submit = $("submit-btn");
+  form.addEventListener("submit", function (e) {
+    if (!sel.value) {
+      e.preventDefault();
+      $("cat-err").hidden = false; pickBtn.parentNode.classList.add("has-error");
+      $("sec-category").scrollIntoView({behavior: "smooth", block: "center"});
+      return;
+    }
+    submit.disabled = true; submit.textContent = submit.dataset.busy;
+  });
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) { submit.disabled = false; submit.textContent = submit.dataset.label; }
+  });
+
+  render();
+})();
+</script>
 {% endblock %}

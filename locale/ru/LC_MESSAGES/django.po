@@ -78,3 +78,90 @@ msgstr "Создавая аккаунт, вы принимаете <a href=\"%(t
 
 msgid "Classified ads in Moldova: cars, real estate, phones and more."
 msgstr "Объявления в Молдове: автомобили, недвижимость, телефоны и многое другое."
+
+msgid "Home"
+msgstr "Главная"
+
+msgid "Filters"
+msgstr "Фильтры"
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "Switch theme"
+msgstr "Сменить тему"
+
+msgid "Information"
+msgstr "Информация"
+
+msgid "Your account"
+msgstr "Ваш аккаунт"
+
+msgid "Add ad"
+msgstr "Подать объявление"
+
+msgid "Log out"
+msgstr "Выйти"
+
+msgid "from"
+msgstr "от"
+
+msgid "to"
+msgstr "до"
+
+msgid "Show more"
+msgstr "Показать ещё"
+
+msgid "New"
+msgstr "Новое"
+
+msgid "Filtered by:"
+msgstr "Фильтры:"
+
+msgid "Sort"
+msgstr "Сортировка"
+
+msgid "Save ad"
+msgstr "В избранное"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Next"
+msgstr "Вперёд"
+
+msgid "%(counter)s ad"
+msgid_plural "%(counter)s ads"
+msgstr[0] "%(counter)s объявление"
+msgstr[1] "%(counter)s объявления"
+msgstr[2] "%(counter)s объявлений"
+
+msgid "Account"
+msgstr "Аккаунт"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Search for category and subcategory"
+msgstr "Поиск категории и подкатегории"
+
+msgid "No results"
+msgstr "Ничего не найдено"
+
+msgid "Required fields"
+msgstr "Обязательные поля"
+
+msgid "completed"
+msgstr "заполнено"
+
+msgid "Add photos"
+msgstr "Добавить фото"
+
+msgid "Add a photo (recommended)"
+msgstr "Добавьте фото (рекомендуется)"
+
+msgid "Everything is filled in."
+msgstr "Всё заполнено."
+
+msgid "By publishing you agree to the <a href=\"%(terms_url)s\">Terms of Use</a> and the <a href=\"%(privacy_url)s\">Privacy Policy</a>."
+msgstr "Публикуя объявление, вы принимаете <a href=\"%(terms_url)s\">Условия использования</a> и <a href=\"%(privacy_url)s\">Политику конфиденциальности</a>."

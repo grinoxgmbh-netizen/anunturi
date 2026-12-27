@@ -1,47 +1,33 @@
 {% extends "base.html" %}
 {% load i18n %}
+{% block title %}{% if category %}{{ category.label }}{% else %}{% trans "All ads" %}{% endif %} – {{ site.name }}{% endblock %}
 {% block content %}
 
-{% if category.parent %}
-  <nav class="small mb-2">
-    <a href="{% url 'category' category.parent.slug %}">{{ category.parent.label }}</a> ›
-  </nav>
-{% endif %}
-<h1 class="h3 mb-3">{% if category %}{{ category.label }}{% else %}{% trans "All ads" %}{% endif %}</h1>
+<nav class="small mb-2" aria-label="breadcrumb">
+  <a href="{% url 'home' %}">{% trans "Home" %}</a>
+  {% if category.parent %} › <a href="{% url 'category' category.parent.slug %}">{{ category.parent.label }}</a>{% endif %}
+  {% if category %} › <span class="text-body-secondary">{{ category.label }}</span>{% endif %}
+</nav>
+
+<h1 class="text-center h2 fw-bold my-3">{% if category %}{{ category.label }}{% else %}{% trans "All ads" %}{% endif %}</h1>
 
 {% if subcategories %}
-  <div class="mb-3 d-flex flex-wrap gap-2">
+  <div class="cat-carousel mb-3">
     {% for sub in subcategories %}
-      <a class="btn btn-sm btn-outline-secondary" href="{% url 'category' sub.slug %}">{{ sub.label }}</a>
+      <a class="cc{% if category and sub.pk == category.pk %} sel{% endif %}"
+         href="{% url 'category' sub.slug %}">{{ sub.label }}<i>{{ sub.icon|default:"🏷️" }}</i></a>
     {% endfor %}
   </div>
 {% endif %}
 
-<form method="get" class="card card-body shadow-sm mb-3">
-  <div class="row g-2">
-    <div class="col-12 col-md-4">
-      <input class="form-control" name="q" value="{{ q }}" placeholder="{% trans 'Search ads' %}">
-    </div>
-    {% if not category %}
-      <div class="col-12 col-md-4">
-        <select class="form-select" name="category">
-          <option value="">{% trans "All categories" %}</option>
-          {% for c in categories %}
-            <option value="{{ c.slug }}" {% if c.slug == cat_param %}selected{% endif %}>{{ c }}</option>
-          {% endfor %}
-        </select>
-      </div>
-    {% endif %}
-    <div class="col-12 col-md-4">
-      <input class="form-control" name="town" value="{{ town }}" placeholder="{% trans 'Town' %}">
-    </div>
-    <div class="col-6 col-md-3">
-      <input class="form-control" name="price_min" value="{{ price_min }}" placeholder="{% trans 'Price from' %}" inputmode="numeric">
-    </div>
-    <div class="col-6 col-md-3">
-      <input class="form-control" name="price_max" value="{{ price_max }}" placeholder="{% trans 'Price to' %}" inputmode="numeric">
-    </div>
-    <div class="col-6 col-md-3">
+<form method="get" class="card card-body shadow-sm border-0 mb-3">
+  {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+  {% if cat_param and not category %}<input type="hidden" name="category" value="{{ cat_param }}">{% endif %}
+  <div class="row g-2 align-items-center">
+    <div class="col-6 col-lg"><input class="form-control" name="town" value="{{ town }}" placeholder="{% trans 'Town' %}"></div>
+    <div class="col-6 col-lg"><input class="form-control" name="price_min" value="{{ price_min }}" placeholder="{% trans 'Price from' %}" inputmode="numeric"></div>
+    <div class="col-6 col-lg"><input class="form-control" name="price_max" value="{{ price_max }}" placeholder="{% trans 'Price to' %}" inputmode="numeric"></div>
+    <div class="col-6 col-lg">
       <select class="form-select" name="currency">
         <option value="">{% trans "Any currency" %}</option>
         <option value="MDL" {% if currency == "MDL" %}selected{% endif %}>MDL</option>
@@ -49,39 +35,41 @@
         <option value="USD" {% if currency == "USD" %}selected{% endif %}>USD</option>
       </select>
     </div>
-    <div class="col-6 col-md-3">
-      <select class="form-select" name="sort">
+    <div class="col-6 col-lg">
+      <select class="form-select" name="sort" aria-label="{% trans 'Sort' %}" onchange="this.form.submit()">
         <option value="new" {% if sort == "new" %}selected{% endif %}>{% trans "Newest first" %}</option>
         <option value="cheap" {% if sort == "cheap" %}selected{% endif %}>{% trans "Cheapest first" %}</option>
         <option value="expensive" {% if sort == "expensive" %}selected{% endif %}>{% trans "Most expensive first" %}</option>
       </select>
     </div>
-    <div class="col-12">
-      <button class="btn btn-primary">{% trans "Apply filters" %}</button>
+    <div class="col-6 col-lg-auto">
+      <button class="btn btn-primary w-100 px-4">{% blocktrans count counter=total %}{{ counter }} ad{% plural %}{{ counter }} ads{% endblocktrans %}</button>
     </div>
   </div>
 </form>
 
-<p class="text-muted">{% blocktrans count counter=page.paginator.count %}{{ counter }} ad found{% plural %}{{ counter }} ads found{% endblocktrans %}</p>
+{% if chips %}
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <span class="small text-body-secondary">{% trans "Filtered by:" %}</span>
+    {% for label, url in chips %}
+      <a class="chip" href="{{ url }}">{{ label }} <span aria-hidden="true">✕</span></a>
+    {% endfor %}
+    <a class="small ms-1" href="?">{% trans "Reset" %}</a>
+  </div>
+{% endif %}
 
-<div class="row row-cols-2 row-cols-md-3 g-3">
-  {% for ad in page %}
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3">
+  {% for ad in ads %}
     {% include "_ad_card.html" %}
   {% empty %}
-    <p class="text-muted">{% trans "No ads found. Try fewer filters." %}</p>
+    <p class="text-body-secondary">{% trans "No ads found. Try fewer filters." %}</p>
   {% endfor %}
 </div>
 
-{% if page.paginator.num_pages > 1 %}
-  <nav class="d-flex justify-content-center align-items-center gap-3 mt-4">
-    {% if page.has_previous %}
-      <a class="btn btn-outline-primary" href="?{{ querystring }}&page={{ page.previous_page_number }}">{% trans "← Previous" %}</a>
-    {% endif %}
-    <span class="text-muted">{% blocktrans with number=page.number total=page.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktrans %}</span>
-    {% if page.has_next %}
-      <a class="btn btn-outline-primary" href="?{{ querystring }}&page={{ page.next_page_number }}">{% trans "Next →" %}</a>
-    {% endif %}
-  </nav>
+{% if has_more %}
+  <div class="text-center mt-4">
+    <a class="btn btn-outline-secondary px-4" href="{{ next_url }}">{% trans "Show more" %}</a>
+  </div>
 {% endif %}
 
 {% endblock %}

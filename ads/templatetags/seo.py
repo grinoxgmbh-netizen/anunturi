@@ -20,3 +20,12 @@ def alternate_links(context):
     return format_html(
         '{}\n  <link rel="alternate" hreflang="x-default" href="{}">',
         links, default_url)
+
+@register.simple_tag
+def category_data():
+    from ads.models import Category
+    return [
+        {"id": p.pk, "label": p.label, "icon": p.icon,
+         "children": [{"id": c.pk, "label": c.label} for c in p.children.all()]}
+        for p in Category.objects.filter(parent=None).prefetch_related("children")
+    ]

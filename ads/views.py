@@ -1,5 +1,7 @@
+from django.contrib import messages
+from django.utils.translation import gettext, get_language
 from django.conf import settings
-from django.utils.translation import get_language
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.http import Http404, HttpResponse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
@@ -11,11 +13,14 @@ from django.contrib.auth import get_user_model, login
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import render, redirect
 
+PER_PAGE = 20
+
 def home(request):
-    return render(request, "home.html", {
-        "ads": Ad.objects.filter(expires__gt=timezone.now()).order_by("-created")[:8],
-        "categories": Category.objects.filter(parent=None),
-    })
+    ads = (Ad.objects.filter(expires__gt=timezone.now())
+           .select_related("category").prefetch_related("photos")
+           .order_by("-created")[:10])
+    return render(request, "home.html", {"ads": ads})
+
 
 def ad_list(request, slug=None):
     q = request.GET.get("q", "").strip()
@@ -49,21 +54,56 @@ def ad_list(request, slug=None):
     order = {"new": "-created", "cheap": "price", "expensive": "-price"}
     ads = ads.order_by(order.get(sort, "-created"))
 
-    page = Paginator(ads, 12).get_page(request.GET.get("page"))
-
+    # "Show more": each click shows the next PER_PAGE ads under the ones already shown
+    try:
+        pages = max(1, min(int(request.GET.get("page", 1)), 10))
+    except ValueError:
+        pages = 1
+    total = ads.count()
+    shown = list(ads[: pages * PER_PAGE])
     params = request.GET.copy()
-    params.pop("page", None)
+    params["page"] = pages + 1
+
+    def without(name):
+        p = request.GET.copy()
+        p.pop(name, None)
+        p.pop("page", None)
+        qs = p.urlencode()
+        return "?" + qs if qs else "?"
+
+    chips = []
+    if q:
+        chips.append((f"“{q}”", without("q")))
+    if cat_param and not category:
+        picked = Category.objects.filter(slug=cat_param).first()
+        if picked:
+            chips.append((str(picked), without("category")))
+    if town:
+        chips.append((town, without("town")))
+    if price_min.isdigit():
+        chips.append((f"{gettext('from')} {price_min}", without("price_min")))
+    if price_max.isdigit():
+        chips.append((f"{gettext('to')} {price_max}", without("price_max")))
+    if currency in ("MDL", "EUR", "USD"):
+        chips.append((currency, without("currency")))
+
+    subcategories = []
+    if category:
+        subcategories = list(category.children.all())
+        if not subcategories and category.parent:
+            subcategories = list(category.parent.children.all())
 
     return render(request, "ad_list.html", {
-        "page": page,
-        "category": category,
-        "categories": Category.objects.filter(parent=None),
-        "subcategories": category.children.all() if category else [],
+        "ads": shown, "total": total,
+        "has_more": total > len(shown) and pages < 10,
+        "next_url": "?" + params.urlencode(),
+        "category": category, "subcategories": subcategories,
         "q": q, "town": town, "currency": currency,
         "price_min": price_min, "price_max": price_max,
-        "sort": sort, "cat_param": cat_param,
-        "querystring": params.urlencode(),
+        "sort": sort, "cat_param": cat_param, "chips": chips,
     })
+
+
 
 def ad_detail(request, pk):
     ad = get_object_or_404(Ad, pk=pk)
@@ -86,14 +126,19 @@ from .forms import AdForm
 
 @login_required
 def add_ad(request):
-    form = AdForm(request.POST or None, request.FILES or None)
+    initial = {}
+    last = Ad.objects.filter(owner=request.user).order_by("-created").first()
+    if last:
+        initial = {"town": last.town, "phone": last.phone, "currency": last.currency}
+    form = AdForm(request.POST or None, request.FILES or None, initial=initial)
     if form.is_valid():
         ad = form.save(commit=False)
         ad.owner = request.user
         ad.save()
         for image in form.cleaned_data["photos"]:
             Photo.objects.create(ad=ad, image=image)
-        return redirect("home")
+        messages.success(request, gettext("Your ad is live for 30 days."))
+        return redirect("ad_detail", pk=ad.pk)
     return render(request, "add_ad.html", {"form": form})
 
 @login_required
@@ -111,15 +156,15 @@ def edit_ad(request, pk):
         photos = form.cleaned_data["photos"]
         remaining = ad.photos.count() - to_remove.count()
         if remaining + len(photos) > 8:
-            form.add_error("photos", "Maximum 8 photos in total.")
+            form.add_error("photos", gettext("Maximum 8 photos in total."))
         else:
             form.save()
             for photo in to_remove:
                 photo.delete()
-                
             for image in photos:
                 Photo.objects.create(ad=ad, image=image)
-            return redirect("my_ads")
+            messages.success(request, gettext("Changes saved."))
+            return redirect("ad_detail", pk=ad.pk)
     return render(request, "add_ad.html", {"form": form, "ad": ad})
 
 @login_required
@@ -166,6 +211,20 @@ def seller(request, username):
            .order_by("-created"))
     page = Paginator(ads, 12).get_page(request.GET.get("page"))
     return render(request, "seller.html", {"seller": owner, "page": page})
+
+@login_required
+@require_POST
+def toggle_favorite(request, pk):
+    ad = get_object_or_404(Ad, pk=pk)
+    fav, created = Favorite.objects.get_or_create(user=request.user, ad=ad)
+    if not created:
+        fav.delete()
+    nxt = request.POST.get("next", "")
+    if nxt == "saved":
+        return redirect("saved")
+    if nxt and url_has_allowed_host_and_scheme(nxt, allowed_hosts={request.get_host()}):
+        return redirect(nxt)
+    return redirect("ad_detail", pk=pk)
 
 @login_required
 @require_POST

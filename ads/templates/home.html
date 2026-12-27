@@ -2,39 +2,48 @@
 {% load i18n %}
 {% block content %}
 
-<div class="p-4 p-md-5 mb-4 bg-white rounded-3 border">
-  <h1 class="fw-bold">{% trans "Buy and sell in Moldova" %}</h1>
-  <p class="text-muted mb-0">{% trans "Cars, apartments, phones and much more." %}</p>
-</div>
+<section class="position-relative mb-4">
+    <div class="cat-carousel" id="catCarousel">
+    <a class="cc" href="{% url 'ad_list' %}">{% trans "All ads" %}<i>⋯</i></a>
+    {% for c in menu_categories %}
+      <a class="cc" href="{% url 'category' c.slug %}">{{ c.label }}<i>{{ c.icon|default:"🏷️" }}</i></a>
+    {% endfor %}
+  </div>
+  
+  <button class="car-btn prev" type="button" aria-label="{% trans 'Previous' %}" hidden>‹</button>
+  <button class="car-btn next" type="button" aria-label="{% trans 'Next' %}">›</button>
+</section>
 
-<h2 class="h4 mb-3">{% trans "Categories" %}</h2>
-<div class="row g-3 mb-5">
-  {% for c in categories %}
-    <div class="col-6 col-md-4 col-lg-3">
-      <div class="card h-100 shadow-sm">
-        <div class="card-body">
-          <a class="h6 d-block mb-2 text-decoration-none"
-             href="{% url 'category' c.slug %}">{{ c.label }}</a>
-          {% for sub in c.children.all %}
-            <a class="small text-muted d-block text-decoration-none"
-               href="{% url 'category' sub.slug %}">{{ sub.label }}</a>
-          {% endfor %}
-        </div>
-      </div>
-    </div>
-  {% endfor %}
-</div>
-
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h2 class="h4 mb-0">{% trans "New ads" %}</h2>
-  <a href="{% url 'ad_list' %}">{% trans "See all →" %}</a>
-</div>
-<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+<h1 class="h4 fw-bold mb-3">{% trans "New ads" %}</h1>
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3">
   {% for ad in ads %}
     {% include "_ad_card.html" %}
   {% empty %}
-    <p class="text-muted">{% trans "No ads yet." %}</p>
+    <p class="text-body-secondary">{% trans "No ads yet." %}</p>
   {% endfor %}
 </div>
+<div class="text-center mt-4">
+  <a class="btn btn-outline-secondary px-4" href="{% url 'ad_list' %}">{% trans "Show more" %}</a>
+</div>
 
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    var c = document.getElementById("catCarousel");
+    if (!c) return;
+    var prev = document.querySelector(".car-btn.prev"), next = document.querySelector(".car-btn.next");
+    function step() { return Math.max(c.clientWidth * 0.8, 160); }
+    prev.addEventListener("click", function () { c.scrollBy({left: -step(), behavior: "smooth"}); });
+    next.addEventListener("click", function () { c.scrollBy({left: step(), behavior: "smooth"}); });
+    function update() {
+      prev.hidden = c.scrollLeft < 4;
+      next.hidden = c.scrollLeft + c.clientWidth >= c.scrollWidth - 4;
+    }
+    c.addEventListener("scroll", update, {passive: true});
+    window.addEventListener("resize", update);
+    update();
+  })();
+</script>
 {% endblock %}

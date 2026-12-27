@@ -1,20 +1,33 @@
-{% load i18n %}
+{% load i18n humanize %}
+{% with photos=ad.photos.all %}{% with photo=photos.0 %}
 <div class="col">
-  <div class="card h-100 shadow-sm">
-    {% with photo=ad.photos.first %}
+  <article class="ad-card position-relative">
+    <div class="ad-photo">
       {% if photo %}
-        <img src="{{ photo.small_url }}" class="card-img-top" alt="{{ ad.title }}"
-             loading="lazy" style="aspect-ratio: 4/3; object-fit: cover;">
+        <img src="{{ photo.small_url }}" alt="{{ ad.title }}" loading="lazy">
+        {% if photos|length > 1 %}<span class="badge text-bg-dark ad-count">{{ photos|length }} foto</span>{% endif %}
       {% else %}
-        <div class="bg-secondary-subtle d-flex align-items-center justify-content-center text-muted"
-             style="aspect-ratio: 4/3;">{% trans "No photo" %}</div>
+        <div class="ad-nophoto d-flex align-items-center justify-content-center text-body-secondary">{% trans "No photo" %}</div>
       {% endif %}
-    {% endwith %}
-    <div class="card-body">
-      <div class="fw-bold fs-5">{{ ad.price }} {{ ad.currency }}</div>
-      <a class="text-decoration-none text-dark stretched-link"
-         href="{% url 'ad_detail' ad.pk %}">{{ ad.title }}</a>
-      <div class="small text-muted mt-1">{{ ad.town }} · {{ ad.category }}</div>
+      {% if ad.is_new %}<span class="ad-new">{% trans "New" %}</span>{% endif %}
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'toggle_favorite' ad.pk %}" class="ad-heart">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button class="heart-btn{% if ad.pk in fav_ids %} on{% endif %}"
+                  aria-label="{% trans 'Save ad' %}">{% if ad.pk in fav_ids %}♥{% else %}♡{% endif %}</button>
+        </form>
+      {% else %}
+        <div class="ad-heart">
+          <a class="heart-btn" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}"
+             aria-label="{% trans 'Save ad' %}">♡</a>
+        </div>
+      {% endif %}
     </div>
-  </div>
+    <div class="ad-title"><a class="stretched-link text-body text-decoration-none"
+         href="{% url 'ad_detail' ad.pk %}">{{ ad.title }}</a></div>
+    <div class="ad-price">{{ ad.price|intcomma }} {{ ad.currency }}</div>
+    <div class="small text-body-secondary">{{ ad.town }} · {{ ad.created|naturalday }}</div>
+  </article>
 </div>
+{% endwith %}{% endwith %}

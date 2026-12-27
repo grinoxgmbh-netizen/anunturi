@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{{ ad.title }} – {{ ad.price }} {{ ad.currency }}{% endblock %}
+{% block bodyclass %}no-tabbar{% endblock %}
 {% block meta %}
   <meta name="description" content="{{ ad.description|truncatechars:155 }}">
   <meta property="og:type" content="website">

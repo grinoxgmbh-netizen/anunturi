@@ -78,3 +78,90 @@ msgstr "Prin crearea unui cont accepți <a href=\"%(terms_url)s\">Termenii și c
 
 msgid "Classified ads in Moldova: cars, real estate, phones and more."
 msgstr "Anunțuri în Moldova: mașini, imobiliare, telefoane și multe altele."
+
+msgid "Home"
+msgstr "Acasă"
+
+msgid "Filters"
+msgstr "Filtre"
+
+msgid "Reset"
+msgstr "Resetează"
+
+msgid "Switch theme"
+msgstr "Schimbă tema"
+
+msgid "Information"
+msgstr "Informații"
+
+msgid "Your account"
+msgstr "Contul tău"
+
+msgid "Add ad"
+msgstr "Adaugă anunț"
+
+msgid "Log out"
+msgstr "Ieșire"
+
+msgid "from"
+msgstr "de la"
+
+msgid "to"
+msgstr "până la"
+
+msgid "Show more"
+msgstr "Afișează mai multe"
+
+msgid "New"
+msgstr "Nou"
+
+msgid "Filtered by:"
+msgstr "Filtrat după:"
+
+msgid "Sort"
+msgstr "Sortare"
+
+msgid "Save ad"
+msgstr "Salvează anunțul"
+
+msgid "Previous"
+msgstr "Înapoi"
+
+msgid "Next"
+msgstr "Înainte"
+
+msgid "%(counter)s ad"
+msgid_plural "%(counter)s ads"
+msgstr[0] "%(counter)s anunț"
+msgstr[1] "%(counter)s anunțuri"
+msgstr[2] "%(counter)s de anunțuri"
+
+msgid "Account"
+msgstr "Cont"
+
+msgid "Back"
+msgstr "Înapoi"
+
+msgid "Search for category and subcategory"
+msgstr "Caută categorie sau subcategorie"
+
+msgid "No results"
+msgstr "Niciun rezultat"
+
+msgid "Required fields"
+msgstr "Câmpuri obligatorii"
+
+msgid "completed"
+msgstr "completat"
+
+msgid "Add photos"
+msgstr "Adaugă fotografii"
+
+msgid "Add a photo (recommended)"
+msgstr "Adaugă o fotografie (recomandat)"
+
+msgid "Everything is filled in."
+msgstr "Totul este completat."
+
+msgid "By publishing you agree to the <a href=\"%(terms_url)s\">Terms of Use</a> and the <a href=\"%(privacy_url)s\">Privacy Policy</a>."
+msgstr "Prin publicare accepți <a href=\"%(terms_url)s\">Termenii și condițiile</a> și <a href=\"%(privacy_url)s\">Politica de confidențialitate</a>."

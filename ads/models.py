@@ -15,6 +15,10 @@ class Category(models.Model):
     name_en = models.CharField(max_length=100, blank=True, default="",
                                verbose_name="Name (English)")
     slug = models.SlugField(unique=True)
+    icon = models.CharField(max_length=8, blank=True, default="",
+                            verbose_name="Icon (one emoji)")
+    position = models.PositiveSmallIntegerField(default=100,
+                                                help_text="Lower numbers come first")
     parent = models.ForeignKey(
         "self", null=True, blank=True,
         on_delete=models.PROTECT, related_name="children",
@@ -22,7 +26,7 @@ class Category(models.Model):
 
     class Meta:
         verbose_name_plural = "categories"
-        ordering = ["name"]
+        ordering = ["position", "name"]
 
     @property
     def label(self):
@@ -61,6 +65,10 @@ class Ad(models.Model):
     @property
     def is_active(self):
         return self.expires > timezone.now()
+    
+    @property
+    def is_new(self):
+        return timezone.now() - self.created < timedelta(days=1)
 
     def save(self, *args, **kwargs):
         self.search_text = normalize(f"{self.title} {self.description}")
