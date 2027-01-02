@@ -1,0 +1,540 @@
+Transport | Транспорт | Transport | 🚗
+  Mijloace de transport | Транспортные средства | Vehicles
+    Autoturisme | Легковые автомобили | Cars
+    Microbuze și furgonete | Микроавтобусы и фургоны | Minibuses and vans
+    Camioane | Грузовики | Trucks
+    Autobuze | Автобусы | Buses
+    Remorci și semiremorci | Прицепы и полуприцепы | Trailers and semi-trailers
+  Moto și transport personal | Мото и личный транспорт | Moto and personal transport
+    Motociclete | Мотоциклы | Motorcycles
+    Scutere și mopede | Скутеры и мопеды | Scooters and mopeds
+    ATV-uri și UTV-uri | Квадроциклы и вездеходы | ATVs and UTVs
+    Biciclete electrice | Электровелосипеды | E-bikes
+    Trotinete electrice și hoverboard-uri | Электросамокаты и гироскутеры | E-scooters and hoverboards
+  Tehnică specială | Спецтехника | Special machinery
+    Utilaje de construcții | Строительная техника | Construction machinery
+    Tehnică agricolă | Сельхозтехника | Agricultural vehicles
+    Stivuitoare și echipamente de depozit | Погрузчики и складская техника | Forklifts and warehouse equipment
+  Transport pe apă și aer | Водный и воздушный транспорт | Water and air transport
+    Bărci și ambarcațiuni | Лодки и катера | Boats and watercraft
+    Motoare de barcă și accesorii | Лодочные моторы и аксессуары | Boat engines and accessories
+    Transport aerian | Воздушный транспорт | Air transport
+  Piese și anvelope | Запчасти и шины | Parts and tires
+    Anvelope | Шины | Tires
+    Jante | Диски | Rims
+    Piese auto | Автозапчасти | Car parts
+    Piese moto și velo | Мото- и велозапчасти | Moto and bicycle parts
+    Acumulatoare | Аккумуляторы | Batteries
+  Accesorii și echipamente auto | Автоаксессуары и оборудование | Car accessories and equipment
+    Audio, navigație și video auto | Автозвук, навигация и видео | Car audio, navigation and video
+    Accesorii pentru interior | Аксессуары для салона | Interior accessories
+    Accesorii pentru exterior | Аксессуары для кузова | Exterior accessories
+    Scaune auto pentru copii | Детские автокресла | Child car seats
+    Portbagaje și remorcare | Багажники и буксировка | Roof racks and towing
+    Alarme și sisteme de securitate | Сигнализации и системы безопасности | Alarms and security systems
+    Scule și echipamente de atelier | Инструменты и оборудование для мастерской | Workshop tools and equipment
+    Echipament pentru motocicliști | Мотоэкипировка | Motorcycle gear
+  Lubrifianți și chimie auto | Масла и автохимия | Oils and car chemicals
+    Uleiuri de motor | Моторные масла | Engine oils
+    Uleiuri de transmisie și hidraulice | Трансмиссионные и гидравлические масла | Transmission and hydraulic oils
+    Antigel și lichide tehnice | Антифриз и технические жидкости | Antifreeze and technical fluids
+    Aditivi | Присадки | Additives
+  Servicii auto | Автоуслуги | Car services
+    Service și reparații | Сервис и ремонт | Service and repairs
+    Vulcanizare și echilibrare | Шиномонтаж и балансировка | Tire fitting and balancing
+    Spălătorii și detailing | Мойка и детейлинг | Car wash and detailing
+    Tractări și asistență rutieră | Эвакуатор и помощь на дороге | Towing and roadside assistance
+    Închirieri auto | Аренда автомобилей | Car rental
+    Transport de mărfuri | Грузоперевозки | Freight transport
+    Transport de pasageri | Пассажирские перевозки | Passenger transport
+
+Imobiliare | Недвижимость | Real estate | 🏠
+  Apartamente | Квартиры | Apartments
+    Apartamente cu 1 cameră | 1-комнатные квартиры | 1-room apartments
+    Apartamente cu 2 camere | 2-комнатные квартиры | 2-room apartments
+    Apartamente cu 3 camere | 3-комнатные квартиры | 3-room apartments
+    Apartamente cu 4 sau mai multe camere | Квартиры с 4 и более комнатами | 4+ room apartments
+    Garsoniere | Студии | Studios
+    Camere | Комнаты | Rooms
+    Apartamente în blocuri noi | Квартиры в новостройках | New-build apartments
+  Case și vile | Дома и виллы | Houses and villas
+    Case | Дома | Houses
+    Vile | Виллы | Villas
+    Case de vacanță și cabane | Дачи и коттеджи | Holiday homes and cabins
+  Terenuri | Земельные участки | Land
+    Terenuri pentru construcții | Участки под строительство | Building plots
+    Terenuri agricole | Сельскохозяйственные земли | Agricultural land
+    Livezi și vii | Сады и виноградники | Orchards and vineyards
+  Spații comerciale și industriale | Коммерческая и промышленная недвижимость | Commercial and industrial property
+    Spații comerciale | Торговые помещения | Retail spaces
+    Oficii | Офисы | Offices
+    Depozite | Склады | Warehouses
+    Spații de producție | Производственные помещения | Production premises
+
+  Garaje și parcări | Гаражи и парковки | Garages and parking
+  De închiriat | Аренда | Rentals
+    Apartamente, chirie lunară | Квартиры, помесячная аренда | Apartments, monthly rent
+    Apartamente, chirie pe zi | Квартиры, посуточная аренда | Apartments, daily rent
+    Case și vile, chirie | Дома и виллы, аренда | Houses and villas, rent
+    Spații comerciale și oficii, chirie | Коммерческие помещения и офисы, аренда | Commercial spaces and offices, rent
+    Garaje și parcări, chirie | Гаражи и парковки, аренда | Garages and parking, rent
+  Servicii imobiliare | Услуги в сфере недвижимости | Real estate services
+    Agenții imobiliare | Агентства недвижимости | Real estate agencies
+    Evaluare și expertiză | Оценка и экспертиза | Valuation and appraisal
+  Imobiliare în străinătate | Недвижимость за рубежом | Property abroad
+
+Telefoane și gadgeturi | Телефоны и гаджеты | Phones and Gadgets | 📱
+  Telefoane și tablete | Телефоны и планшеты | Phones and tablets
+    Telefoane mobile | Мобильные телефоны | Mobile phones
+    Tablete | Планшеты | Tablets
+    Telefoane fixe și stații radio | Стационарные телефоны и рации | Landlines and radios
+    Piese de schimb pentru telefoane | Запчасти для телефонов | Phone spare parts
+  Accesorii pentru telefoane | Аксессуары для телефонов | Phone accessories
+    Huse și folii de protecție | Чехлы и защитные плёнки | Cases and screen protectors
+    Încărcătoare și cabluri | Зарядные устройства и кабели | Chargers and cables
+    Baterii externe | Внешние аккумуляторы | Power banks
+    Suporturi pentru telefon | Держатели для телефонов | Phone holders and mounts
+
+Calculatoare | Компьютеры | Computers | 💻
+  Calculatoare | Компьютеры | Computers
+    Laptopuri | Ноутбуки | Laptops
+    Calculatoare desktop | Настольные ПК | Desktops
+    Mini PC și servere | Мини-ПК и серверы | Mini PCs and servers
+    Monitoare | Мониторы | Monitors
+  Componente și periferice | Комплектующие и периферия | Components and peripherals
+    Plăci video | Видеокарты | Graphics cards
+    Procesoare și plăci de bază | Процессоры и материнские платы | Processors and motherboards
+    Memorie RAM, SSD și HDD | Оперативная память, SSD и HDD | RAM, SSD and HDD
+    Tastaturi și mouse-uri | Клавиатуры и мыши | Keyboards and mice
+    Rețea și routere | Сеть и роутеры | Networking and routers
+    Imprimante și scanere | Принтеры и сканеры | Printers and scanners
+    Accesorii pentru laptopuri | Аксессуары для ноутбуков | Laptop accessories
+  Console și jocuri | Консоли и игры | Consoles and games
+    Console de jocuri | Игровые консоли | Game consoles
+    Jocuri video | Видеоигры | Video games
+    Accesorii gaming | Игровые аксессуары | Gaming accessories
+
+TV, audio și video | ТВ, аудио и видео | TV, audio and video | 📺
+  TV, audio și video | ТВ, аудио и видео | TV, audio and video
+    Televizoare | Телевизоры | TVs
+    Proiectoare | Проекторы | Projectors
+    Căști | Наушники | Headphones
+    Boxe și sisteme audio | Колонки и аудиосистемы | Speakers and audio systems
+    Sisteme home cinema | Домашние кинотеатры | Home cinema systems
+    Receptoare și antene | Ресиверы и антенны | Receivers and antennas
+  Foto și video | Фото и видео | Photo and video
+    Aparate foto | Фотоаппараты | Cameras
+    Obiective și accesorii foto | Объективы и фотоаксессуары | Lenses and photo accessories
+    Camere video și de acțiune | Видеокамеры и экшн-камеры | Camcorders and action cameras
+    Drone | Дроны | Drones
+    Camere de supraveghere | Камеры видеонаблюдения | Security cameras
+  Gadgeturi | Гаджеты | Gadgets
+    Ceasuri inteligente | Умные часы | Smartwatches
+    Brățări fitness | Фитнес-браслеты | Fitness bands
+    Ochelari VR | VR-очки | VR headsets
+
+Electrocasnice | Бытовая техника | Home appliances | 🔌
+  Electrocasnice mari | Крупная бытовая техника | Large appliances
+    Frigidere și congelatoare | Холодильники и морозильники | Fridges and freezers
+    Mașini de spălat rufe | Стиральные машины | Washing machines
+    Mașini de spălat vase | Посудомоечные машины | Dishwashers
+    Aragazuri și plite | Плиты и варочные панели | Cookers and hobs
+    Cuptoare încorporabile | Встраиваемые духовки | Built-in ovens
+    Hote | Вытяжки | Range hoods
+  Electrocasnice de bucătărie | Кухонная техника | Kitchen appliances
+    Cuptoare cu microunde | Микроволновые печи | Microwave ovens
+    Aparate de cafea | Кофемашины и кофеварки | Coffee machines
+    Roboți de bucătărie și blendere | Кухонные комбайны и блендеры | Food processors and blenders
+    Multicookere și friteuze | Мультиварки и аэрогрили | Multicookers and air fryers
+    Storcătoare și aparate de tocat carne | Соковыжималки и мясорубки | Juicers and meat grinders
+    Alte aparate de bucătărie | Прочая кухонная техника | Other kitchen appliances
+  Climatizare și încălzire | Климат и отопление | Climate and heating
+    Aparate de aer condiționat | Кондиционеры | Air conditioners
+    Încălzitoare și radiatoare electrice | Обогреватели и электрорадиаторы | Heaters and electric radiators
+    Boilere și încălzitoare de apă | Бойлеры и водонагреватели | Water heaters
+    Ventilatoare și purificatoare de aer | Вентиляторы и очистители воздуха | Fans and air purifiers
+  Curățenie și îngrijirea hainelor | Уборка и уход за одеждой | Cleaning and garment care
+    Aspiratoare | Пылесосы | Vacuum cleaners
+    Aspiratoare robot | Роботы-пылесосы | Robot vacuums
+    Fiare de călcat și generatoare de abur | Утюги и парогенераторы | Irons and steam generators
+    Mașini de cusut | Швейные машины | Sewing machines
+  Îngrijire personală | Личная гигиена и уход | Personal care
+    Uscătoare și aparate de coafat | Фены и приборы для укладки | Hair dryers and stylers
+    Aparate de ras și tuns | Бритвы и машинки для стрижки | Shavers and clippers
+    Epilatoare | Эпиляторы | Epilators
+    Cântare și aparate de masaj | Весы и массажёры | Scales and massagers
+
+Casă și grădină | Дом и сад | Home and garden | 🛋️
+  Mobilă | Мебель | Furniture
+    Canapele și fotolii | Диваны и кресла | Sofas and armchairs
+    Paturi și saltele | Кровати и матрасы | Beds and mattresses
+    Dulapuri și comode | Шкафы и комоды | Wardrobes and chests of drawers
+    Mese și scaune | Столы и стулья | Tables and chairs
+    Mobilă de bucătărie | Кухонная мебель | Kitchen furniture
+    Mobilă pentru hol și living | Мебель для прихожей и гостиной | Hallway and living room furniture
+    Mobilă de birou | Офисная мебель | Office furniture
+    Mobilă pentru copii | Детская мебель | Children's furniture
+  Decor și iluminat | Декор и освещение | Decor and lighting
+    Lustre și lămpi | Люстры и светильники | Chandeliers and lamps
+    Tablouri și oglinzi | Картины и зеркала | Pictures and mirrors
+    Covoare | Ковры | Rugs
+    Draperii și jaluzele | Шторы и жалюзи | Curtains and blinds
+    Textile de casă | Домашний текстиль | Home textiles
+    Vaze și obiecte decorative | Вазы и предметы декора | Vases and decorative items
+  Bucătărie și masă | Кухня и сервировка | Kitchen and tableware
+    Vase de gătit | Посуда для приготовления | Cookware
+    Veselă și pahare | Столовая посуда и стаканы | Tableware and glasses
+    Ustensile și organizare | Кухонные принадлежности и хранение | Utensils and storage
+  Baie și gospodărie | Ванная и хозяйство | Bathroom and household
+    Accesorii pentru baie | Аксессуары для ванной | Bathroom accessories
+    Articole de curățenie | Товары для уборки | Cleaning supplies
+    Chimie de uz casnic | Бытовая химия | Household chemicals
+  Grădină și curte | Сад и двор | Garden and yard
+    Mobilier de grădină | Садовая мебель | Garden furniture
+    Grătare și mangaluri | Грили и мангалы | Grills and barbecues
+    Unelte de grădină | Садовый инвентарь | Garden tools
+    Motocultoare și mașini de tuns iarba | Мотоблоки и газонокосилки | Tillers and lawn mowers
+    Sere, bazine și piscine | Теплицы, бассейны и водоёмы | Greenhouses, ponds and pools
+    Sisteme de irigare | Системы полива | Irrigation systems
+
+Construcții și reparații | Строительство и ремонт | Construction and repairs | 🔨
+  Materiale de construcție | Строительные материалы | Building materials
+    Cărămidă, blocuri și beton | Кирпич, блоки и бетон | Bricks, blocks and concrete
+    Cherestea și lemn | Пиломатериалы и древесина | Timber and wood
+    Acoperișuri și hidroizolație | Кровля и гидроизоляция | Roofing and waterproofing
+    Izolații | Утеплители | Insulation
+    Metal și armături | Металлопрокат и арматура | Metal and rebar
+    Amestecuri uscate | Сухие смеси | Dry mixes
+  Finisaje | Отделка | Finishing
+    Gresie, faianță și plăci | Плитка и керамогранит | Tiles
+    Pardoseli și parchet | Напольные покрытия и паркет | Flooring and parquet
+    Vopsele și lacuri | Краски и лаки | Paints and varnishes
+    Tapet și panouri decorative | Обои и декоративные панели | Wallpaper and decorative panels
+    Gips-carton și plafoane | Гипсокартон и потолки | Drywall and ceilings
+  Ferestre și uși | Окна и двери | Windows and doors
+    Ferestre | Окна | Windows
+    Uși interioare | Межкомнатные двери | Interior doors
+    Uși de intrare și porți | Входные двери и ворота | Entrance doors and gates
+    Jaluzele și rulouri | Жалюзи и рольставни | Blinds and shutters
+  Instalații sanitare și termice | Сантехника и отопление | Plumbing and heating
+    Obiecte sanitare | Сантехнические приборы | Sanitary ware
+    Baterii și accesorii | Смесители и аксессуары | Taps and fittings
+    Conducte și fitinguri | Трубы и фитинги | Pipes and fittings
+    Cazane și centrale termice | Котлы и тепловые станции | Boilers and heating units
+    Sobe și șeminee | Печи и камины | Stoves and fireplaces
+    Radiatoare și pardoseli încălzite | Радиаторы и тёплые полы | Radiators and underfloor heating
+  Electrice | Электрика | Electrical
+    Cabluri și prize | Кабели и розетки | Cables and sockets
+    Tablouri și automate electrice | Щиты и автоматы | Panels and breakers
+    Panouri solare și invertoare | Солнечные панели и инверторы | Solar panels and inverters
+    Generatoare | Генераторы | Generators
+  Scule și echipamente | Инструменты и оборудование | Tools and equipment
+    Scule electrice | Электроинструменты | Power tools
+    Scule de mână | Ручные инструменты | Hand tools
+    Schele și scări | Строительные леса и лестницы | Scaffolding and ladders
+    Utilaje pentru construcții | Строительное оборудование | Construction equipment
+    Compresoare și pompe | Компрессоры и насосы | Compressors and pumps
+    Aparate de sudură | Сварочные аппараты | Welding machines
+
+Îmbrăcăminte și încălțăminte | Одежда и обувь | Clothing and Footwear | 👕
+  Femei | Женщинам | Women
+    Rochii și fuste | Платья и юбки | Dresses and skirts
+    Bluze și topuri | Блузы и топы | Blouses and tops
+    Pantaloni și blugi pentru femei | Женские брюки и джинсы | Women's trousers and jeans
+    Geci și paltoane pentru femei | Женские куртки и пальто | Women's jackets and coats
+    Lenjerie și costume de baie pentru femei | Женское бельё и купальники | Women's lingerie and swimwear
+    Încălțăminte pentru femei | Женская обувь | Women's footwear
+  Bărbați | Мужчинам | Men
+    Costume și cămăși | Костюмы и рубашки | Suits and shirts
+    Tricouri și hanorace | Футболки и худи | T-shirts and hoodies
+    Pantaloni și blugi pentru bărbați | Мужские брюки и джинсы | Men's trousers and jeans
+    Geci și paltoane pentru bărbați | Мужские куртки и пальто | Men's jackets and coats
+    Lenjerie și costume de baie pentru bărbați | Мужское бельё и плавки | Men's underwear and swimwear
+    Încălțăminte pentru bărbați | Мужская обувь | Men's footwear
+  Accesorii | Аксессуары | Accessories
+    Genți și rucsacuri | Сумки и рюкзаки | Bags and backpacks
+    Ceasuri | Часы | Watches
+    Bijuterii | Украшения | Jewelry
+    Ochelari de soare | Солнцезащитные очки | Sunglasses
+    Curele, fulare și mănuși | Ремни, шарфы и перчатки | Belts, scarves and gloves
+    Pălării și căciuli | Шапки и шляпы | Hats and caps
+  Haine speciale | Специальная одежда | Specialty clothing
+    Costume de carnaval | Карнавальные костюмы | Costumes
+    Uniforme și echipament de lucru | Форма и рабочая одежда | Uniforms and workwear
+
+Copii și bebeluși | Детям и малышам | Kids and babies | 👶
+  Îmbrăcăminte și încălțăminte | Одежда и обувь | Clothing and footwear
+    Pentru fete | Для девочек | For girls
+    Pentru băieți | Для мальчиков | For boys
+    Pentru nou-născuți | Для новорождённых | For newborns
+  Transport și siguranță | Коляски и безопасность | Strollers and safety
+    Cărucioare | Коляски | Strollers
+    Scaune auto | Автокресла | Car seats
+    Biciclete și trotinete pentru copii | Детские велосипеды и самокаты | Kids' bikes and scooters
+  Alimentație și îngrijire | Питание и уход | Feeding and care
+    Scaune de masă și biberoane | Стульчики для кормления и бутылочки | High chairs and bottles
+    Scutece și igienă | Подгузники и гигиена | Diapers and hygiene
+    Monitoare și accesorii pentru bebeluși | Радионяни и аксессуары | Baby monitors and accessories
+  Jucării și jocuri | Игрушки и игры | Toys and games
+    Jucării pentru bebeluși | Игрушки для малышей | Baby toys
+    Constructori și puzzle-uri | Конструкторы и пазлы | Building sets and puzzles
+    Păpuși și figurine | Куклы и фигурки | Dolls and figures
+    Mașinuțe și jucării cu telecomandă | Машинки и игрушки на пульте | Toy cars and RC toys
+    Jocuri educative și de societate pentru copii | Развивающие и настольные игры для детей | Educational and board games for kids
+    Jucării de pluș | Мягкие игрушки | Plush toys
+  Cărți și școală | Книги и школа | Books and school
+    Cărți pentru copii | Детские книги | Children's books
+    Rechizite și ghiozdane | Канцтовары и ранцы | School supplies and bags
+
+Sport și timp liber | Спорт и отдых | Sports and leisure | ⚽
+  Fitness și forță | Фитнес и силовые тренировки | Fitness and strength
+    Aparate de fitness | Тренажёры | Fitness machines
+    Gantere și haltere | Гантели и штанги | Dumbbells and barbells
+    Covorașe și accesorii de fitness | Коврики и фитнес-аксессуары | Mats and fitness accessories
+    Trotinete, skateboard-uri și role | Самокаты, скейтборды и ролики | Scooters, skateboards and rollerblades
+  Sporturi de iarnă și acvatice | Зимние и водные виды спорта | Winter and water sports
+    Schiuri și snowboard-uri | Лыжи и сноуборды | Skis and snowboards
+    Patine și sănii | Коньки и санки | Ice skates and sleds
+    Înot și scufundări | Плавание и дайвинг | Swimming and diving
+    Caiace și SUP | Байдарки и SUP-борды | Kayaks and SUP boards
+  Turism și camping | Туризм и кемпинг | Hiking and camping
+    Corturi și saci de dormit | Палатки и спальные мешки | Tents and sleeping bags
+    Rucsacuri de turism | Туристические рюкзаки | Hiking backpacks
+    Echipament de camping | Кемпинговое снаряжение | Camping gear
+    Lanterne și binocluri | Фонари и бинокли | Flashlights and binoculars
+  Pescuit | Рыбалка | Fishing
+    Undițe și mulinete | Удочки и катушки | Rods and reels
+    Momeli și accesorii de pescuit | Приманки и рыболовные аксессуары | Lures and tackle
+    Echipament de pescuit | Рыболовное снаряжение | Fishing gear
+
+Hobby, cărți și muzică | Хобби, книги и музыка | Hobbies, books and music | 🎸
+  Instrumente muzicale | Музыкальные инструменты | Musical instruments
+    Chitare și bas | Гитары и бас-гитары | Guitars and bass
+    Piane și claviaturi | Пианино и синтезаторы | Pianos and keyboards
+    Acordeoane și baiane | Аккордеоны и баяны | Accordions
+    Instrumente de suflat | Духовые инструменты | Wind instruments
+    Instrumente de percuție | Ударные инструменты | Percussion
+    Instrumente cu coarde | Струнные инструменты | String instruments
+  Cărți și reviste | Книги и журналы | Books and magazines
+    Cărți de ficțiune | Художественная литература | Fiction
+    Manuale și cărți educaționale | Учебники и учебная литература | Textbooks and educational books
+    Reviste și benzi desenate | Журналы и комиксы | Magazines and comics
+  Colecții și antichități | Коллекционирование и антиквариат | Collectibles and antiques
+    Monede și bancnote | Монеты и банкноты | Coins and banknotes
+    Timbre și cărți poștale | Марки и открытки | Stamps and postcards
+    Antichități | Антиквариат | Antiques
+    Obiecte de colecție | Предметы коллекционирования | Collectible items
+
+Handmade | Рукоделие | Handmade | 🎨
+  Lucruri făcute manual | Изделия ручной работы | Handmade items
+  Materiale pentru creație și cusut | Материалы для творчества и шитья | Craft and sewing supplies
+  Artă și tablouri de autor | Авторское искусство и картины | Original art and paintings
+  Jocuri de societate | Настольные игры | Board games
+
+Animale și plante | Животные и растения | Pets and plants | 🐾
+  Câini | Собаки | Dogs
+  Pisici | Кошки | Cats
+  Păsări | Птицы | Birds
+  Rozătoare și iepuri | Грызуны и кролики | Rodents and rabbits
+  Pești și acvaristică | Рыбки и аквариумистика | Fish and aquariums
+    Pești de acvariu | Аквариумные рыбки | Aquarium fish
+    Acvarii și echipamente | Аквариумы и оборудование | Aquariums and equipment
+    Hrană și îngrijire pentru acvariu | Корм и уход для аквариума | Aquarium food and care
+  Alte animale | Другие животные | Other animals
+  Produse pentru animale | Товары для животных | Pet supplies
+    Hrană pentru animale de companie | Корм для домашних животных | Pet food
+    Cuști și transportoare | Клетки и переноски | Cages and carriers
+    Hamuri, lese și haine pentru animale | Шлейки, поводки и одежда для животных | Harnesses, leashes and pet clothes
+    Jucării și accesorii pentru animale | Игрушки и аксессуары для животных | Pet toys and accessories
+    Îngrijire și igienă pentru animale | Уход и гигиена для животных | Pet grooming and hygiene
+  Plante | Растения | Plants
+    Plante de apartament | Комнатные растения | Houseplants
+    Flori și plante de grădină | Цветы и садовые растения | Flowers and garden plants
+    Pomi fructiferi și butași | Плодовые деревья и черенки | Fruit trees and cuttings
+    Semințe și bulbi | Семена и луковицы | Seeds and bulbs
+  Servicii pentru animale | Услуги для животных | Pet services
+    Veterinar și coafor pentru animale | Ветеринария и груминг | Veterinary and grooming
+    Animale pierdute și găsite | Потерянные и найденные животные | Lost and found pets
+
+Frumusețe și sănătate | Красота и здоровье | Beauty and health | 💄
+  Cosmetice | Косметика | Cosmetics
+    Îngrijirea feței | Уход за лицом | Face care
+    Îngrijirea corpului | Уход за телом | Body care
+    Machiaj | Макияж | Makeup
+    Îngrijirea părului | Уход за волосами | Hair care
+    Seturi cadou de cosmetice | Подарочные наборы косметики | Cosmetic gift sets
+  Parfumuri | Парфюмерия | Perfumes
+    Parfumuri pentru femei | Женская парфюмерия | Women's perfumes
+    Parfumuri pentru bărbați | Мужская парфюмерия | Men's perfumes
+  Sănătate | Здоровье | Health
+    Aparate medicale de uz casnic | Домашние медицинские приборы | Home medical devices
+    Ortopedie și reabilitare | Ортопедия и реабилитация | Orthopedics and rehabilitation
+    Optică și ochelari de vedere | Оптика и очки | Optics and eyeglasses
+    Suplimente nutritive și vitamine | Добавки и витамины | Supplements and vitamins
+    Echipamente stomatologice | Стоматологическое оборудование | Dental equipment
+    Echipamente medicale profesionale | Профессиональное медицинское оборудование | Professional medical equipment
+  Servicii de frumusețe și sănătate | Услуги красоты и здоровья | Beauty and health services
+    Coafor și frizerie | Парикмахерские услуги | Hairdressing and barber
+    Manichiură și pedichiură | Маникюр и педикюр | Manicure and pedicure
+    Cosmetologie și machiaj | Косметология и макияж | Cosmetology and makeup
+    Masaj și SPA | Массаж и SPA | Massage and SPA
+    Servicii medicale | Медицинские услуги | Medical services
+
+Agricultură și alimente | Сельское хозяйство и продукты | Agriculture and food | 🌾
+  Tehnică și utilaje agricole | Сельхозтехника и оборудование | Agricultural machinery and equipment
+    Tractoare | Тракторы | Tractors
+    Combine și mașini de recoltat | Комбайны и уборочная техника | Combines and harvesters
+    Motocultoare și motosape | Мотоблоки и мотокультиваторы | Walk-behind tractors and cultivators
+    Remorci și utilaje tractate | Прицепы и навесное оборудование | Trailers and towed equipment
+    Piese pentru tehnică agricolă | Запчасти для сельхозтехники | Agricultural machinery parts
+    Echipamente pentru ferme | Оборудование для ферм | Farm equipment
+  Animale de fermă | Сельскохозяйственные животные | Farm animals
+    Bovine | Крупный рогатый скот | Cattle
+    Porcine | Свиньи | Pigs
+    Ovine și caprine | Овцы и козы | Sheep and goats
+    Păsări de curte și ouă | Домашняя птица и яйца | Poultry and eggs
+    Cai | Лошади | Horses
+    Albine și apicultură | Пчёлы и пчеловодство | Bees and beekeeping
+  Culturi și resurse | Растениеводство и ресурсы | Crops and inputs
+    Semințe și material săditor | Семена и посадочный материал | Seeds and planting material
+    Îngrășăminte și protecția plantelor | Удобрения и защита растений | Fertilizers and crop protection
+    Furaje | Корма | Animal feed
+    Cereale și oleaginoase | Зерновые и масличные | Grain and oilseeds
+  Produse alimentare | Продукты питания | Food products
+    Legume și fructe | Овощи и фрукты | Vegetables and fruit
+    Miere și produse apicole | Мёд и продукты пчеловодства | Honey and bee products
+    Carne, lactate și ouă | Мясо, молочные продукты и яйца | Meat, dairy and eggs
+    Nuci și fructe uscate | Орехи и сухофрукты | Nuts and dried fruit
+    Conserve și produse de casă | Консервы и домашние продукты | Preserves and homemade products
+  Combustibil | Топливо | Fuel
+    Lemne de foc | Дрова | Firewood
+    Peleți și brichete | Пеллеты и брикеты | Pellets and briquettes
+    Cărbune | Уголь | Coal
+
+Afaceri și industrie | Бизнес и промышленность | Business and industry | 🏭
+  Afaceri de vânzare | Продажа бизнеса | Businesses for sale
+    Afaceri funcționale | Действующий бизнес | Running businesses
+    Francize | Франшизы | Franchises
+    Acțiuni și cote | Акции и доли | Shares and stakes
+  Echipamente profesionale | Профессиональное оборудование | Professional equipment
+    Pentru comerț și magazine | Для торговли и магазинов | Retail equipment
+    Pentru restaurante și HoReCa | Для ресторанов и HoReCa | Restaurant and HoReCa equipment
+    Pentru producție | Для производства | Production equipment
+    Pentru depozite și logistică | Для складов и логистики | Warehouse and logistics equipment
+  Materii prime și angro | Сырьё и опт | Raw materials and wholesale
+    Materii prime industriale | Промышленное сырьё | Industrial raw materials
+    Produse angro | Оптовые товары | Wholesale goods
+    Ambalaje și consumabile | Упаковка и расходные материалы | Packaging and consumables
+  Birotică și papetărie | Оргтехника и канцелярия | Office equipment and stationery
+    Hârtie și papetărie | Бумага и канцелярия | Paper and stationery
+    Copiatoare și multifuncționale | Копиры и МФУ | Copiers and multifunction devices
+    Case de marcat și terminale | Кассы и терминалы | Cash registers and terminals
+
+Servicii | Услуги | Services | 🛠️
+  Reparații și construcții | Ремонт и строительство | Repairs and construction
+    Lucrări de reparații și finisaj | Ремонт и отделка | Repair and finishing work
+    Instalatori sanitari | Сантехники | Plumbers
+    Electricieni | Электрики | Electricians
+    Montaj și asamblare mobilă | Сборка и установка мебели | Furniture assembly
+    Arhitectură și proiectare | Архитектура и проектирование | Architecture and design
+    Închiriere utilaje și scule | Аренда техники и инструментов | Equipment and tool rental
+  Casă și familie | Дом и семья | Home and family
+    Curățenie | Уборка | Cleaning
+    Reparații electrocasnice | Ремонт бытовой техники | Appliance repair
+    Reparații telefoane și calculatoare | Ремонт телефонов и компьютеров | Phone and computer repair
+    Croitorie și reparații haine | Пошив и ремонт одежды | Tailoring and clothing repair
+    Producere și reparații mobilă | Изготовление и ремонт мебели | Furniture making and repair
+    Dezinfecție și dezinsecție | Дезинфекция и дезинсекция | Pest control
+    Bone și îngrijitori | Няни и сиделки | Nannies and caregivers
+    Livrare și curierat | Доставка и курьеры | Delivery and courier
+  Afaceri și juridic | Бизнес и юриспруденция | Business and legal
+    Servicii juridice și notariale | Юридические услуги и нотариат | Legal and notary services
+    Contabilitate și audit | Бухгалтерия и аудит | Accounting and audit
+    Traduceri | Переводы | Translation
+    Consultanță și asigurări | Консалтинг и страхование | Consulting and insurance
+    Credite și leasing | Кредиты и лизинг | Loans and leasing
+    Pază și securitate | Охрана и безопасность | Security
+  IT, web și publicitate | IT, веб и реклама | IT, web and advertising
+    Dezvoltare web și aplicații | Разработка сайтов и приложений | Web and app development
+    Design și grafică | Дизайн и графика | Design and graphics
+    Marketing și publicitate | Маркетинг и реклама | Marketing and advertising
+    Tipografie și poligrafie | Типография и полиграфия | Printing
+  Evenimente | События и праздники | Events
+    Foto și video pentru evenimente | Фото- и видеосъёмка | Event photo and video
+    Artiști și animatori | Артисты и аниматоры | Performers and entertainers
+    Catering și săli de evenimente | Кейтеринг и банкетные залы | Catering and event halls
+    Organizare nunți și petreceri | Организация свадеб и праздников | Wedding and party planning
+  Educație | Обучение | Education
+    Cursuri și traininguri | Курсы и тренинги | Courses and trainings
+    Meditații | Репетиторство | Tutoring
+    Lecții de muzică și artă | Уроки музыки и искусства | Music and art lessons
+    Cursuri de limbi străine | Курсы иностранных языков | Language courses
+  Turism și odihnă | Туризм и отдых | Travel and leisure
+    Agenții de turism | Туристические агентства | Travel agencies
+    Cazare și pensiuni | Проживание и пансионаты | Accommodation and guesthouses
+    Saune și băi | Сауны и бани | Saunas and baths
+    Excursii și ghizi | Экскурсии и гиды | Tours and guides
+
+Locuri de muncă | Работа | Jobs | 💼
+  Vânzări și servicii clienți | Продажи и обслуживание клиентов | Sales and customer service
+    Vânzători și consultanți | Продавцы и консультанты | Sales assistants and advisors
+    Manageri de vânzări | Менеджеры по продажам | Sales managers
+    Marketing și media | Маркетинг и медиа | Marketing and media
+    Operatori call-center | Операторы колл-центра | Call center operators
+  HoReCa și turism | HoReCa и туризм | HoReCa and tourism
+    Bucătari și brutari | Повара и пекари | Cooks and bakers
+    Ospătari și barmani | Официанты и бармены | Waiters and bartenders
+    Administratori și manageri HoReCa | Администраторы и менеджеры HoReCa | HoReCa administrators and managers
+  Construcții | Строительство | Construction
+    Muncitori în construcții | Строители и рабочие | Construction workers
+    Instalatori și electricieni | Сантехники и электрики | Plumbers and electricians
+    Ingineri și șefi de șantier | Инженеры и прорабы | Engineers and site foremen
+  Transport și logistică | Транспорт и логистика | Transport and logistics
+    Șoferi | Водители | Drivers
+    Curieri | Курьеры | Couriers
+    Depozit și logistică | Склад и логистика | Warehouse and logistics
+  Producție și industrie | Производство и промышленность | Production and industry
+    Operatori și muncitori de producție | Операторы и рабочие производства | Production operators and workers
+    Mecanici și lăcătuși | Механики и слесари | Mechanics and fitters
+    Sudori | Сварщики | Welders
+    Croitori și confecționeri | Швеи и портные | Tailors and seamstresses
+  IT și telecomunicații | IT и телеком | IT and telecom
+    Programatori | Программисты | Developers
+    Administratori de sistem și suport tehnic | Сисадмины и техподдержка | System admins and tech support
+    Designeri și testeri | Дизайнеры и тестировщики | Designers and testers
+  Birou și administrativ | Офис и администрирование | Office and administration
+    Secretari și asistenți | Секретари и ассистенты | Secretaries and assistants
+    Contabili și economiști | Бухгалтеры и экономисты | Accountants and economists
+    Juriști | Юристы | Lawyers
+    Resurse umane | Управление персоналом | Human resources
+
+  Medicină și farmacie | Медицина и фармацевтика | Healthcare and pharmacy
+    Medici | Врачи | Doctors
+    Asistenți medicali | Медсёстры и медбратья | Nurses
+    Farmaciști | Фармацевты | Pharmacists
+
+  Agricultură | Сельское хозяйство | Agriculture
+  Casă și îngrijire | Дом и уход | Home and care
+    Menajere și curățenie | Домработницы и уборка | Housekeepers and cleaners
+    Bone și îngrijitori de persoane | Няни и сиделки | Nannies and caregivers
+  Muncă peste hotare | Работа за рубежом | Work abroad
+  Practică și part-time | Стажировки и подработка | Internships and part-time
+  Caut de lucru (CV) | Ищу работу (резюме) | Job seekers (CV)
+
+Cadouri și sărbători | Подарки и праздники | Gifts and celebrations | 🎁
+  Flori și buchete | Цветы и букеты | Flowers and bouquets
+    Buchete de flori | Букеты цветов | Flower bouquets
+    Flori artificiale | Искусственные цветы | Artificial flowers
+    Buchete de nuntă | Свадебные букеты | Wedding bouquets
+    Buchete comestibile și din jucării | Съедобные букеты и букеты из игрушек | Edible and toy bouquets
+  Cadouri | Подарки | Gifts
+    Cadouri personalizate | Персонализированные подарки | Personalized gifts
+    Suveniruri | Сувениры | Souvenirs
+    Seturi cadou | Подарочные наборы | Gift sets
+  Nuntă | Свадьба | Wedding
+    Rochii și costume de nuntă | Свадебные платья и костюмы | Wedding dresses and suits
+    Accesorii de nuntă | Свадебные аксессуары | Wedding accessories
+
+Diverse | Разное | Other | 📦
+  Alte produse | Прочие товары | Other items
+  Găsit și pierdut | Найдено и потеряно | Lost and found
